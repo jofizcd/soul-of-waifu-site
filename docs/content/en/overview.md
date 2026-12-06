@@ -1,59 +1,45 @@
-# Introduction to Soul of Waifu
+# Introduction
 
-**Soul of Waifu** is an open-source desktop application that combines roleplay textual interaction, live voice dialogue, character visualization, and game logic into a unified ecosystem.
+Soul of Waifu 3.0.0 is a desktop app for conversations and roleplay with AI characters. Start with a text chat, give a character a voice, bring several characters into a room, or play a campaign with an AI Game Master. For your first session, you only need one character and one working model.
 
-The core feature of the program is complete freedom of choice. You can either connect cloud AI networks (ChatGPT, Claude, DeepSeek, Grok, etc.) or run local language models on your computer offline using the built-in llama.cpp server. Easily transition from a solo text chat to a full-fledged AI assistant on your desktop. Or embark on complete RPG adventures right inside Soul of Waifu.
+## What makes a conversation work
 
-::: tip
-If you have launched the program for the first time and want to start chatting quickly, go directly to the [Quick Start](#!/quick-start) section.
-:::
+**The character** is who you talk to. Their card can contain a name, personality, backstory, opening line, and dialogue examples. You can start with an existing card or make one in the [Character Editor](#/character-creation). **The language model** generates new replies. The same card can sound a little different with a different model. **The chat** is where one conversation unfolds: what you said, how the character replied, and where you left off.
 
----
+Imagine a scene on a space station. Mara’s card describes her as a cautious mechanic who double-checks every alarm. You write, “Dock 7 just went dark. Should we go take a look?” The model uses the card and the scene to write her response. If you later decide to play an inspector, that is your role in the conversation. You can describe it in a [user persona](#/course-persona).
 
-## One Soul. Three Ways to Connect.
+## What you see when you first open the app
 
-In Soul of Waifu, your companion exists in three dimensions simultaneously. You configure the character once, and they automatically work in all modes:
+**Main Hub** is where you can open a character and start a conversation. If you have an empty library, it will look something like this:
 
-::: cards
-#### <i class="fas fa-brain"></i> Long-Term Memory (Soul Memory)
-Your companion won't forget your past conversations. They remember details, analyze your behavior, change their attitude toward you, and keep a personal first-person diary reflecting on your relationship.
----
-#### <i class="fas fa-comments"></i> I. Text & Voice Chat
-Standard messaging and voice calls without censorship or boundaries. Supports flexible scenarios, lorebooks, and custom state variables (like relationship or health bars) displayed at the top of the chat.
----
-#### <i class="fas fa-dice-d20"></i> II. Text-Based RPG (Soul Stage)
-Turns your chat into a tabletop RPG managed by a virtual Game Master. The engine drives the story, tracks your inventory and status, spawns random events, adds background music, and changes scene backdrops.
----
-#### <i class="fas fa-desktop"></i> III. Desktop Companion (Soul Companion)
-Your character steps directly onto your Windows desktop as an animated Live2D or VRM avatar. They live their own life: chatting, reacting to your PC activity, getting tired or sad, and executing 6 built-in tools (or external programs via an MCP server).
-:::
+<figure class="doc-shot"><a href="assets/main_page_empty.png" aria-label="Open full-size screenshot — Main Hub before any characters are added"><img src="assets/main_page_empty.png" loading="lazy" decoding="async" alt="Main Hub before any characters are added"></a><figcaption>Main Hub before any characters are added</figcaption></figure>
 
----
+The setup wizard may offer a starter character. If you skipped that step, you can get a card from [Soul Hub](#/workshop-library), import one, or create your own. To check that you are ready, open a chat and send a short message. The greeting may already be visible because it comes from the card. The sign of a working connection is **a new reply after your message**.
 
-## How the Program Works
+## Where the model runs
 
-All calculations and data processing can take place directly on your computer without sending any information to the cloud:
+Choose one of these routes for your first conversation:
 
-*   **Language Models (LLM):** You can communicate via cloud APIs or download local GGUF models to your hardware using the built-in Llama.cpp. Features full hardware acceleration support for NVIDIA (CUDA), AMD (HIP), Intel (SYCL), and integrated graphics (Vulkan).
-*   **Speech Generation Engines (Text-to-Speech):** Support for Kokoro, EdgeTTS, ElevenLabs, Silero, and Qwen3-TTS speech systems. Text is played back instantly, sentence-by-sentence. Features quick voice cloning from a short 3-second audio file and speech-to-text (STT) recognition with the ability to interrupt the character mid-sentence.
-*   **Avatars and Emotions:** Integration of animated Live2D and 3D VRM models. The AI automatically detects 28 types of emotions in the text and instantly changes the avatar's expression and pose during the conversation.
+- **On your computer.** Models Hub lets you choose and download a local model. It needs storage and memory, and reply speed depends on your hardware. Once downloaded, the model needs to be loaded before it can reply.
+- **Through a cloud provider.** Connect a supported service in API & Providers. The service processes the requests you send to it. Model availability, limits, and possible charges depend on the service and your account.
 
----
+Both routes lead to the same first action: open a character and send a message. The [models and providers guide](#/llm-setup) explains the choices and walks you through setup.
 
-## Documentation Roadmap
+## Where to go after the first reply
 
-To help you navigate the user guides, use this table to jump directly to the relevant sections:
+| If you want to… | Open |
+| --- | --- |
+| Create a character or define how a world works | [Character Editor](#/character-creation), [Lorebooks](#/course-lorebooks), and [System Prompts](#/course-system-prompt) |
+| Hear a character speak or give them an avatar | [Voice settings and calls](#/tts) and [SoW Live Studio / VRM](#/avatars) |
+| Revisit an event or try a different path in the story | [Soul Memory](#/course-soul-memory) and [chat branches](#/chat-and-voice) |
+| Bring several characters into one conversation | [Soul Lounge](#/soul-lounge) |
+| Play a ready-made adventure with an AI Game Master | [Soul Stage](#/course-soul-stage) |
+| Keep a character on your desktop alongside other apps | [Soul Companion](#/course-soul-companion) |
 
-| Section | Description |
-|---|---|
-| [Installation](#!/installation) | System requirements, launching batch scripts, and preparing your GPU. |
-| [Quick Start](#!/quick-start) | Step-by-step path from first launch to sending your first message. |
-| [Character Creation](#!/character-creation) | Using the visual editor, V2 spec cards, and setting up HUD variables. |
-| [LLM Setup](#!/llm-setup) | Layer offloading, MoE setup, Flash Attention, and Thinking Mode. |
-| [Text-to-Speech](#!/tts) | Configuring TTS engines and RVC models. |
-| [Avatars](#!/avatars) | Importing Live2D and VRM models, setting up animations, and mapping character emotional states. |
-| [AI RP Course](#!/course-llm) | Theory: from sampling parameters (Min-P, DRY) to cognitive memory structures. |
+## Pick your first step
 
-::: note
-The project continuously evolves thanks to community contributions. If you want to share your character cards, suggest a feature, or report a bug — join our official [Discord Server](https://discord.com/invite/6vFtQGVfxM) or open an Issue on [GitHub](https://github.com/jofizcd/Soul-of-Waifu).
-:::
+**New to the app?** Start with [Installation](#/installation), then follow [Quick Start](#/quick-start) until you get your first reply.
+
+**Coming from 2.5.1?** Start with [Backups and migration](#/backups). Prepare your `.sowpack` before setting up the new version, then check a familiar character and conversation after restoring it.
+
+**Want to understand AI first?** Read [Language models from scratch](#/course-llm). If your model already replies and you want to shape the conversation, try [Get the reply you want](#/better-replies).

@@ -1,187 +1,106 @@
-# All About Large Language Models (LLM)
+# Language models from scratch
 
-> Fundamental guide: neural network anatomy, AI roleplay mechanics, fighting clichés, and memory optimization secrets.
+You can take this course with no AI experience. You will learn how a reply is produced, how a model differs from a character, which local file to choose, how to run it, and what to check when something goes wrong.
 
-Large Language Models (LLMs) are the heart of Soul of Waifu. To ensure your companion behaves like a vivid, consistent individual without breaking character or falling into repetitive dialogue loops, it is vital to understand how the AI processes and generates text.
+## 1. What answers you in chat
 
-In this guide, we will explore advanced AI technologies tailored for flagship 2026-generation models (such as **Gemma 4**, **Qwen 3.6**, and **DeepSeek R1**).
+When you ask the mechanic “Can we open the lift?”, Soul of Waifu prepares a request that can include her card, your role, instructions, and part of the chat. The language model generates a continuation. The app displays it as her reply. Voice playback reads the text separately, and the avatar displays the character. A face and a greeting on screen are not enough to prove the model is ready. A new reply to your message is the test.
 
----
+A model learns from text examples during training. **Weights** are the saved result of training. During a normal conversation the model uses its weights to process a new request; this is called **inference**. Chatting does not rewrite the weight file. When a character remembers a recent event, the material supplied with the request is usually what changed.
 
-## 1. What are Language Models and How They "Think"
+## 2. Tokens and why replies vary
 
-Large Language Models are massive neural networks trained on colossal volumes of human text (creative literature, dialogues, code, articles). 
+A **token** is a piece of text the model works with. It may be a word, part of a word, or punctuation. Russian and English versions of the same sentence can use different token counts. The model scores possible next tokens, selects one, then repeats the process. Several continuations can fit. The same question might lead the mechanic to refuse or ask for an engineer.
 
-Contrary to popular belief, **AI does not have its own database inside its head**. It does not "look up pre-written answers" on a hard drive. A language model operates as an incredibly smart **word predictor**.
+A persuasive reply can still be wrong. If you never said who locked the lift, the model may invent a name. Confident wording does not verify a fact. Improvisation can be useful in fiction; check a source before relying on a statement about the real world.
 
-Every time you send a message, the program constructs a massive text block (system instructions, the character card, your active chat history) and passes it to the AI. The model processes this context and, based on probability theory, calculates which next character or syllable (token) should logically follow next.
+## 3. What the model knows right now
 
-### How It Works in Roleplay?
-The AI analyzes your character's description and the context of the current scene, then literally "calculates" which action or response from your companion holds the highest mathematical probability in that scenario. If the character card is written with high quality, the AI flawlessly mimics their character, vocabulary, and behavior.
+**Context** is the material available before a particular reply. It can include instructions, the character card, the player persona, recent turns, and relevant facts from other app features. A **context window** limits how much the model can handle at a time. Model and application settings also affect the available space. More capacity does not make every detail equally easy to recall.
 
----
+Chat history is the saved conversation. A lorebook holds reusable setting facts, such as a dock access rule. Soul Memory stores separate records about the character, relationships, and events. A state variable tracks a current value, such as `lift_status = closed`. If a detail disappears, check where it was recorded and whether it could be available in the current context. See [Lorebooks](#/course-lorebooks), [Soul Memory](#/course-soul-memory), and [State Variables](#/course-custom-variables).
 
-## 2. The Transformer Architecture and the Magic of "Attention"
+**Exercise.** In a fresh chat, ask “Is the lift working?” without providing any facts. In a separate chat, first say “It was working yesterday. Today it is closed pending inspection,” then ask again. Check whether the model distinguishes yesterday from today. If both facts refer to today and contradict each other, specify which one is current.
 
-All modern AIs operate on the **Transformer** architecture (introduced in 2017 in the historic paper *"Attention is All You Need"*). Its primary distinction from older systems is the **self-attention mechanism**.
+## 4. Local models, cloud services, and external servers
 
-To understand how AI connects words, think of the self-attention mechanism as a **search engine in a library** using three vectors:
+With the built-in local route, your computer runs the model. Once the model and required components are available, text dialogue can work without a cloud provider. Other enabled features, such as network voice synthesis, can still use the network independently. With a cloud model, the provider processes the request, including the context sent with it. Check account-specific pricing, limits, and data terms.
 
-*   **Query:** What is a specific word "looking for" in the sentence right now?
-*   **Key:** What other words in the sentence might be relevant to this query?
-*   **Value:** What semantic meaning do these retrieved words carry?
+A compatible external server is another route. If you enter its API address, the request goes wherever that address points: your machine, another computer on your network, or a hosted service. An API field does not automatically make the setup cloud-based. Start with one route so you know which model you are testing.
 
-Thanks to this mathematical magic, the model views the entire sentence at once. It understands that in the phrase *"She pulled the bowstring and shot from the bow,"* the word *"bow"* means the weapon, not a bow tie or a gesture of respect, linking it to the word *"bowstring"* even if they are in different parts of the text.
+## 5. How to choose a local model file
 
----
+Open the recommendations or read the model description in Models Hub. For dialogue, begin with a model intended for instructions, chat, or roleplay. Base usually means a model without dialogue-specific instruction tuning. Check the stated languages and intended uses. If you will write in Russian, test a real exchange in Russian as well as reading the description.
 
-## 3. Tokenization: How AI Sees Words
+**7B** usually means approximately seven billion parameters, not seven gigabytes. GGUF is the file format used by the built-in local engine. A label such as **Q4_K_M** identifies a quantization variant: weights are stored at reduced precision. This saves disk space and memory but can change reply quality. A bigger file does not guarantee a better fit for your character. Begin with a manageable variant and compare alternatives using the same card. [llama.cpp quantization documentation](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md).
 
-Language models do not read letters or characters the way we do. Before processing, text is broken down into minimum semantic units called **tokens**. A token can be a syllable, a part of a word, or a punctuation mark. On average, 1 token equals about 4 Latin characters (roughly 0.75 of an English word).
+## How a Transformer connects pieces of text
 
-::: warning
-**Cyrillic Tokenization Overhead:**
-Most models are trained predominantly on English, so their tokenizers are heavily optimized for the Latin alphabet.
-*   The English word `companion` is encoded in just **1 token**.
-*   The Russian translation `компаньон` is split by the tokenizer into multiple fragments: `ком-пань-он` (consuming **3 tokens**).
-*   Emojis and rare special characters can easily consume 2 to 4 tokens each.
+Most chat models use the Transformer architecture. **Attention** helps the model relate pieces of available text. In “The archer drew the bowstring and raised the bow,” the bowstring helps distinguish a weapon from a decorative bow. A clear fact near an ambiguous request can do more for a reply than several pages from which the model must pick out an important detail.
 
-Because of this, communicating in Russian consumes RAM and context window space roughly 2.5 times faster. Fortunately, modern 2026-generation models (such as **Qwen 3.6**) feature significantly expanded vocabularies, handling Cyrillic far more efficiently than older networks.
-:::
+| Term | Plain-language meaning | What to keep in mind |
+| --- | --- | --- |
+| **Tokenization** | Text is split into pieces the model can process. | Different models may count the same text differently. There is no universal token multiplier for Cyrillic or emoji. |
+| **Attention** | It helps associate parts of the context with the text being processed. | An old line can be overlooked, especially if later messages contradict it. |
+| **Parameters** | Numbers learned during training and used to calculate the next token. | 8B is about eight billion parameters, not file size. Parameter count alone does not determine roleplay quality. |
+| **Dense and MoE** | A dense model uses its main blocks for each token; a Mixture-of-Experts model routes part of the work through selected expert blocks. | Separate total parameters from active parameters. A small active count does not mean you only need room for those weights. |
 
----
+## Quantization worked example: from parameters to file size
 
-## 4. Model Parameters: What Does "B" Mean?
+For a hypothetical 8B model, storing every weight at 16 bits would take roughly **16 decimal GB for the weights alone**. At a theoretical 4 bits, the estimate is **4 GB for the weights alone**. Real files can be larger because some weights use different precision and other data is stored alongside them. Running also takes working memory. Check the actual download size in Models Hub and verify with a loaded model and a real dialogue.
 
-In model names, you will always see their size: `Gemma-4-31B` or `Qwen-3.6-27B`. The letter **B** stands for *Billions of parameters*.
-*   **Parameters** are the internal settings (weights) of the neural network. The more parameters a model has, the smarter it is, the better it senses context, handles humor, and follows complex roleplay instructions.
+| Label | Meaning | How to compare it |
+| --- | --- | --- |
+| **F16 / BF16** | 16-bit ways of representing weights, usually larger than quantized versions. | Consider one if you have headroom and want a less-compressed comparison point. |
+| **Q4_K_M / Q5_K_M / Q6_K / Q8_0** | GGUF variants with different schemes and precision. The digit does not mean every parameter uses exactly that many bits. | Compare variants of the same model. Start with one that fits and test whether a larger variant noticeably improves your scene. |
+| **IQ, imatrix** | IQ names a family of quantization variants. An imatrix provides importance data gathered from calibration examples. The terms are not interchangeable. | Verify that your engine supports the file and test replies in your own language. |
+| **UD / mixed precision** | The publisher applies different precision to different parts of the model. | Compare the actual size, compatibility, and replies rather than just the label. |
+| **EXL2** | A different weight format for other engines. | Choose a compatible GGUF for the built-in Models Hub route. An EXL2 listing is not a GGUF import. |
 
-In its raw, uncompressed format (FP16 precision), storing one parameter requires 2 bytes.
-The basic formula for model file size is: **1B parameters ≈ 2 GB of RAM/VRAM**.
-*   A **9B** model requires roughly 18 GB of memory in its raw state.
-*   A **14B** model requires 28 GB of memory.
-*   A **70B** model requires a staggering 140 GB.
+### Weight quantization and KV cache compression solve different problems
 
-Running these models on standard gaming hardware in their raw state is impossible. This is where compression technology, known as **Quantization**, comes in.
+Weight quantization comes with the model file and changes its size. KV cache type is a runtime setting that affects working memory while processing context. **Flash Attention** can optimize attention processing on supported setups; gains depend on hardware and model. **GQA**, where used by the model, lets groups of attention queries share some cached data. It is an architecture property, not a general app switch.
 
----
+**Practical order:** choose a compatible file → load with a moderate context → get a reply → compare a short and a long conversation → change the setting that matches the symptom. If the weights cannot fit, start with a smaller file. If memory pressure only appears as history grows, check context and cache first. [Setting names in Soul of Waifu](#/llm-setup).
 
-## 5. Modern Quantization Technologies (AI Compression)
+## 6. Disk, RAM, VRAM, and context
 
-**Quantization** is the process of reducing the precision of model weights (from 16-bit to lower bitrates), which significantly reduces file size and memory consumption while preserving maximum quality. Modern methods allow running even 70B+ models on a home PC with minimal losses.
+Disk space holds the downloaded file. RAM is the computer’s working memory; VRAM is memory available to the GPU. Loading also requires working space. A 5 GB file therefore does not guarantee a fit on a 6 GB GPU: some memory may already be in use, and context takes space too. On a shared-memory system, do not add RAM and VRAM as though they were independent pools. Try a smaller model, shorter context, or fewer GPU layers when memory is tight. Moving work to the CPU can increase waiting time.
 
-In Soul of Waifu (powered by **llama.cpp** and the **GGUF** format), the most efficient and compatible methods are used:
+The **KV cache** holds working data that helps the model continue processing context. It is separate from stored chats. A longer context raises memory requirements. Compressing the cache can save memory, but test changes on a longer conversation. Start with a moderate context and the default settings. [LLM Settings](#/llm-setup) explains the tuning controls.
 
-::: cards
-#### <i class="fas fa-cubes"></i> 1. Static Quantization (Q4_K_M / Q5_K_M)
-The classic and most reliable GGUF standard. It uses mixed precision: crucial tensors (especially attention) are quantized more lightly (5–6 bits), while less critical ones are compressed heavily (4 bits).  
-**Q4_K_M** is the golden standard for most users: an excellent balance of size, speed, and quality.
----
-#### <i class="fas fa-brain"></i> 2. IQ-Quants (imatrix)
-Quantization utilizing an **importance matrix** (imatrix). Before quantization, the model is pre-analyzed against a representative dataset (dialogues, RP, code). The algorithm determines the most active parts of the network and preserves higher precision for them.  
-It preserves quality at lower bitrates significantly better than static quantization.
----
-#### <i class="fas fa-bolt"></i> 3. Unsloth Dynamic 2.0 (UD)
-The most advanced technology of **dynamic per-layer quantization**.  
-The algorithm analyzes the sensitivity of each layer and assigns different bitrates: important layers remain in Q6–Q8, while less critical ones are heavily compressed (Q2–Q3).  
-Result: models with quality close to Q5_K_M, but at the file size of Q4_K_M. Ideal for heavy models (DeepSeek, Qwen, Gemma).
----
-#### <i class="fas fa-network-wired"></i> 4. EXL2 (for GPU)
-**State-of-the-Art** format for pure GPU inference (ExLlama v2). It allows setting **arbitrary bitrates** down to 0.01 bpw for each individual layer.  
-It provides better quality and speed on the same VRAM footprint compared to GGUF (especially on NVIDIA). Supported in Soul of Waifu through integration or a dedicated backend.
-:::
+## 7. Run the model before tuning its speed
 
-### Quantization Recommendations Based on Hardware
+In **Models Hub → Recommendations**, pick a model and a file variant. Let it download, open **My Models**, and load it. Wait for readiness and select **Local LLM** for the test chat. Send a new message. Once you get a reply, save the working configuration before experimenting. If the engine cannot see the GPU or the model will not fit, check the selected device and file size first. Change one parameter at a time. [Setup walkthrough with screenshots](#/llm-setup).
 
-| VRAM          | Recommended Quant          | Suitable Models                  | Comment |
-|---------------|----------------------------|----------------------------------|-----------|
-| **6–8 GB**    | **Q4_K_M** or IQ4_XS       | 7B–13B                           | Golden standard for budget cards (RTX 4060 8 GB). Sufficient for comfortable RP. |
-| **10–12 GB**  | **Q5_K_M** or Unsloth Dynamic Q4 | 13B–32B                          | Good balance of quality and speed. |
-| **16–24 GB**  | **Q5_K_M / Q6_K** or Unsloth Dynamic | 32B–70B (with partial offloading)| Great quality. On 24 GB (RTX 4090), you can run 70B with context 8K+. |
-| **24+ GB**    | **Q6_K / Q8_0** or EXL2 4.5–5.5 bpw | 70B+                             | Maximum quality, nearly lossless. EXL2 gives the best speed on pure GPU. |
-| **CPU / Weak GPU** | IQ-quants or Unsloth Dynamic (low bits) | 7B–34B (hybrid mode)             | Maximum RAM saving + offloading. |
+Distinguish **time until the first words** from **how quickly text appears afterward**. Benchmark calls prompt processing PP and output generation TG. Compare runs with the same model, input size, and output length while changing only the setting you are testing. Then try a real scene. A quick reply that ignores the card is a poor fit for that task.
 
-**General Rules:**
-- **Q4_K_M** — always start with this one. It is the most proven and popular choice.
-- **Unsloth Dynamic 2.0** — the best choice if available (often provides quality higher than standard Q4_K_M at the same size).
-- **EXL2** — use this if you have a powerful NVIDIA card and the model fits completely in VRAM (for maximum speed).
-- If running low on VRAM, enable **GPU Layers offloading** in the Soul of Waifu settings — some layers will run on CPU/RAM.
+## 8. Choose the next check
 
----
+- Downloaded but no reply → check that the model is **loaded**, ready, and selected for the chat.
 
-## 6. Context Window Mechanics and Strict Memory Constraints
+- Out of memory → try a smaller variant, shorter context, or fewer GPU layers.
 
-The **Context Window (Context Size)** represents the active memory span the AI processes in a single turn. It includes your character card, system prompts, lorebooks, and the entire active chat history [character-creation.md].
+- Long wait before the first words → compare short and long histories, then check PP and reasoning settings.
 
-::: warning
-**The Quadratic Complexity $O(N^2)$ Problem:**
-In the standard Transformer attention mechanism, the computational complexity grows **quadratically** relative to context length. At 32,000 tokens, the model must compare every token with every other token — this requires billions of operations and huge volumes of intermediate Key-Value cache.
-:::
+- Replies cut off → check the output limit and stop sequences.
 
-To make long chats run fast and stable, several modern optimizations are used in **Soul of Waifu** (powered by **llama.cpp**):
+- Text appears but the character feels wrong → start with the card and the current scene. Then try the [reply workshop](#/better-replies).
 
-1.  **Flash Attention:**
-    Instead of creating and storing the full attention matrix (of size N×N), the algorithm performs all calculations "on the fly" directly inside the ultra-fast on-chip GPU cache (SRAM).  
-    **Result:** saves **20–40% of video memory** on long contexts + significantly speeds up generation. This is one of the main reasons why modern models support 32K–128K+ tokens natively.
-2.  **KV-Cache Quantization (`q8_0` / `q4_0` and newer):**
-    The Key-Value cache (states of previous tokens in GPU memory) is stored in 16-bit precision by default.  
-    Enabling quantization (q8_0 — near-lossless, q4_0 — stronger compression) compresses this cache 2 to 4 times over.  
-    This allows you to hold extremely long conversations (multi-month stories) even on mid-range graphics cards (RTX 3060/4060) without Out of Memory crashes.
-3.  **Grouped-Query Attention (GQA):**
-    Modern models (Qwen 3.6, Gemma 4, Llama, etc.) natively utilize GQA.  
-    Instead of allocating a separate Key/Value head for each attention head, they group them — several query heads share the same KV vectors.  
-    **Result:** significant reduction of the KV-cache size (2 to 8 times over depending on configuration) with minimal loss of quality.
+## Additional lesson: how to read a model card
 
-### Additional Recommendations
-- Enable **Flash Attention** in the Soul of Waifu settings.
-- For long sessions, use KV-cache quantization (q8_0 — safe start, q4_0 — when running very low on memory).
-- Combine it with **chat summarization**, **lorebooks**, and **memory compression** — this allows you to work efficiently even on contexts of 64K–128K+.
+Ask five questions: what was it trained for, which languages are listed, what conversation format does it expect, which inputs can it handle, and what are the distribution terms? Instruct or Chat gives a clue about intended use, but does not guarantee roleplay quality. Multimodal means support for additional input types; check which ones apply and whether a matching image component is required. Understanding an image and drawing a new one are separate tasks.
 
----
+Compare sizes under a clear condition. Two models with the same parameter count can follow directions differently. Two quantizations of the same model can vary in speed and quality. Try one manageable file before downloading several large ones. Compare replies in your language, a short and a longer scene, and a simple rule versus a rule with an exception. This helps distinguish a model limitation from a card that needs revision.
 
-## 7. Combating Assistant Persona Bias and Maintaining Roleplay
+## Additional lesson: engine and backend
 
-Most cloud and local models are initially aligned to act as helpful AI assistants. Because of this, in a creative roleplay environment, they often break immersion: they start pleasing the user, writing actions on behalf of the user (godmodding), or breaking character with phrases like *"As an AI language model, I cannot..."*.
+The **model** contains weights, and the **engine** performs the computations needed to answer. A backend determines how the engine uses hardware. Soul of Waifu uses llama.cpp for its built-in local route. CPU mode uses the processor. A GPU can accelerate work when the selected backend supports it and detects it. For example, CUDA targets compatible NVIDIA devices, HIP compatible AMD devices, and Vulkan can be an option on supported systems. Availability depends on the platform, build, and drivers.
 
-### The Solution: Author Framing
-To strip the model of its default assistant bias, top prompt engineers utilize authorial framing instead of direct character possession:
+If a model runs on the CPU but will not start on the GPU, check that the engine for the selected backend is installed and the device is detected. If the device is visible but a large file does not fit, try a shorter context or fewer GPU layers. If the setup is stable, you do not need to change runtimes or advanced parameters to have your first conversation. [Engine settings walkthrough](#/llm-setup).
 
-*   **Incorrect (Character Possession):** *"You are {{char}}. Chat with me from her perspective."* (The model will quickly lapse into assistant behavior).
-*   **Correct (Author Framing):** *"You are a highly skilled creative writer of an interactive story. Your task is to fully portray the character {{char}}, strictly adhering to her character traits, world-view, speech patterns, and motivations. Write in the third person or through the direct speech of {{char}}, but never make decisions or describe actions on behalf of {{user}}."*
+## Additional lesson: where context limits show up
 
-This approach forces the AI to operate in creative writing mode, which completely cuts off the model's assistant-like service tone.
+The output limit and context are separate settings. One caps newly generated text; the other concerns how much material is available to process. In a long chat, cards, instructions, world facts, and messages share that space. Keep the requested reply short. Put an important detail early in a long scene, then repeat it briefly just before the question in another test. If the second test works more often, look at how the fact is supplied or used before assuming you need more memory.
 
----
-
-## 8. The Problem of Clichés (Slop) and Repetitive Loops
-
-Local models often suffer from two generation bottlenecks:
-1.  **Action Loops:** When a character starts repeating the same physical descriptions from message to message (e.g., *“she quietly sighed and nodded”*).
-2.  **AI Clichés (Slop):** The generation of highly predictable, cliché words and phrases that the model has digested millions of times during training.
-
-In version v2.4.0, advanced sampling algorithms are introduced to solve these issues:
-
-*   **DRY (Don't Repeat Yourself):** Standard repetition penalties (Repetition Penalty) simply penalize individual words, forcing the model to write awkward synonyms. The **DRY** algorithm scans text on the level of entire phrases and token chains. If it detects a repeating sequence pattern, it dampens its probability to zero, completely breaking the repetitive loop while preserving the natural flow of speech.
-*   **XTC (Exclude Top Choices):** A temporary "anti-cliché" filter. When selecting the next token, it temporarily discards the most obvious, predictable options, forcing the model to utilize rich, creative, and expressive synonyms.
-*   **Min-P:** A true savior for creative roleplay. It discards noisy, low-probability tokens based on model confidence. Unlike legacy Top-P, it dynamically adapts: when the model is highly confident in a specific word, Min-P restricts options to that word; when the scene demands creative prose, it grants the AI complete linguistic freedom.
-
----
-
-## 9. What's Under the Hood: Llama.cpp and MoE Architecture
-
-For local execution, Soul of Waifu utilizes the high-performance **Llama.cpp** inference engine (developed by Georgi Gerganov):
-
-*   **Hybrid Execution (Offloading):** Allows you to flexibly split model layers. You can load 20 layers into video memory (VRAM) for speed, and keep the remaining 15 layers in standard system memory (RAM).
-*   **Mixture of Experts (MoE) Processing:**
-    Modern models (such as DeepSeek V3 or Mixtral) consist of several independent "expert" networks. When generating each word, a specialized router activates only 2 experts out of, say, 8. 
-    *Thanks to the "CPU MoE Layers" slider in our program, you can offload heavy inactive expert layers into system RAM, allowing you to run massive, highly intelligent models on standard home PCs.*
-
----
-
-## What's Next?
-
-| Section | Description |
-|---|---|
-| [Persona](#!/course-persona) | Configuring your user profile: how to ensure the AI perceives you correctly. |
-| [System Prompt](#!/course-system-prompt) | Configuring global instructions to keep the model strictly in character. |
-| [Smart Memory](#!/course-smart-memory) | Soul Memory architecture: how your companion's digital brain is structured. |
+A reasoning mode may spend some time and token budget before the visible reply. That can help with a multi-step task such as checking resources, but a short exchange may work well in the ordinary mode. If thinking makes the character wait longer or replies cut off, compare a lower budget in the same scene. See [Reasoning Effort and Max Tokens](#/llm-setup).

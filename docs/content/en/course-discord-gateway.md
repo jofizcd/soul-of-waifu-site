@@ -1,70 +1,35 @@
-# Discord Integration (Discord Bot)
+# Discord Gateway course
 
-> Guide to configuring and launching the background Discord bot: creating a bot on the developer portal, connecting the token, and chatting with your characters directly within the Discord interface.
+Discord Gateway connects a Soul of Waifu character to your Discord bot. You decide who can talk to it and which character appears in each channel. Start with a private test server and one text channel.
 
-Soul of Waifu features an integrated Discord gateway. It allows you to run a background bot under your Discord developer account. You can chat with your Soul of Waifu characters directly from your smartphone or PC via the Discord messenger—either in direct messages to the bot or on your server by mentioning it with the @ symbol.
+## Prepare the bot
 
----
+In the [Discord Developer Portal](https://discord.com/developers/applications), create an application and open its Bot page. Copy the token into Discord Gateway and enable Message Content Intent so the bot can read ordinary messages it has access to. Invite it to your test server and give it access to the channel and permission to send messages. If you are testing history, check the permission to read message history as well.
 
-## How It Works
+Treat the token as a password. If it appears in a screenshot, log, or message, reset it in the Developer Portal and update it in Soul of Waifu. The old token will stop working after the reset.
 
-When you activate the bot in the program, a background process starts, linking your PC with Discord servers:
+<figure class="doc-shot"><a href="assets/discord_gateway_settings_1.png" aria-label="Open full-size screenshot — Discord Gateway settings"><img src="assets/discord_gateway_settings_1.png" loading="lazy" decoding="async" alt="Discord Gateway settings"></a><figcaption>Discord Gateway settings</figcaption></figure>
 
-*   **Message Interception:** The bot constantly listens to incoming messages. If you write to it in direct messages (DMs) or mention it on a server (for example, `@MyWaifuBot hello!`), it intercepts this text.
-*   **Transmission to Soul of Waifu:** The bot removes its ID mention from the text, determines which character is currently running in your program on the PC, and passes your text directly to the program's text engine.
-*   **Simulating Typing:** While the AI on your PC is thinking and generating a response, the bot in Discord displays a "typing..." status, creating a natural effect of live communication.
-*   **Splitting Long Answers:** The character limit for a single message in Discord is exactly 2000 characters. If your character generates a huge narrative description, the system will automatically split it into several clean messages and send them one after another without text cut-offs.
+On the bot settings screen, start with the token and default character. The default is used for permitted conversations without a separate character binding.
 
----
+## Restrict access and assign characters
 
-## Step-by-Step: How to Create and Launch a Bot
+In Settings & Security, fill in the allowed users, servers, and channels. An empty list leaves that category unrestricted. Select entries or enter comma-separated IDs. Allow only your own account and test channel for the first check. For a shared channel, set a per-user cooldown to prevent repeated messages from creating unnecessary model requests.
 
-To launch, you will need to create a free application on the Discord portal. This will take only 5 minutes.
+Under Channel Character Bindings, select the channel, pick a character, and choose Bind Channel. The binding determines who answers in the channel. Channel access is configured separately. Choose Save Settings, then Start Bot. Enable Auto-start Bot after manual startup works.
 
-### Step 1 — Creating a Bot on the Discord Portal
-1.  Go to the official [Discord Developer Portal](https://discord.com/developers/applications) and log in with your account.
-2.  In the top right corner, click the **New Application** button, give the application a name (for example, `Soul of Waifu`), and click **Create**.
-3.  In the left menu, go to the **Bot** tab.
-4.  In the **Username** field, you can set the bot's name and set its avatar—this is exactly how your character will look in Discord chats.
-5.  Find the **Reset Token** button, click it, and copy the long string of characters—this is your bot's secret token. 
+<figure class="doc-shot"><a href="assets/discord_gateway_settings_2.png" aria-label="Open full-size screenshot — More bot and connection settings"><img src="assets/discord_gateway_settings_2.png" loading="lazy" decoding="async" alt="More bot and connection settings"></a><figcaption>More bot and connection settings</figcaption></figure>
 
-::: danger
-**Do not show your bot's token to anyone!**
-The token is the access key to control the bot. If someone gets it, they will be able to run the bot on your behalf and spam servers. Keep it a secret.
-:::
+Use this screen to review access rules and bindings before startup. If different characters answer in different channels, check each channel ID against the selected card.
 
-### Step 2 — Activating an Important Toggle (Intents)
-This is the most common step that beginners forget, which causes the bot to launch but not see messages in the chat.
-1.  On the same **Bot** tab, scroll down the page to the **Privileged Gateway Intents** section.
-2.  Be sure to enable the **Message Content Intent** toggle (permission to read message content).
-3.  Click the **Save Changes** button at the bottom of the screen.
+## Test a conversation
 
-### Step 3 — Inviting the Bot to Your Server
-1.  In the left side menu, go to the **OAuth2** → **URL Generator** tab.
-2.  In the **Scopes** (permissions) column, check the **bot** box.
-3.  In the **Bot Permissions** column that appears below, check the boxes:
-    *   *Send Messages* (sending messages)
-    *   *Read Message History* (reading message history)
-    *   *Use Slash Commands* (using slash commands)
-4.  Copy the generated link at the bottom of the page, paste it into your browser, and add the bot to your Discord server (or select direct messages).
+<figure class="doc-shot"><a href="assets/discord_gateway_bot_ready.png" aria-label="Open full-size screenshot — Bot ready status"><img src="assets/discord_gateway_bot_ready.png" loading="lazy" decoding="async" alt="Bot ready status"></a><figcaption>Bot ready status</figcaption></figure>
 
-### Step 4 — Launching in the Soul of Waifu Program
-1.  In Soul of Waifu, go to the **Settings → API & Providers** tab.
-2.  Find the **Discord Bot Token** field and paste the token copied earlier.
-3.  Launch the bot. A neat toast notification will appear in the program indicating that the bot has successfully logged in, and in Discord itself, your character will light up with a green "Online" status.
+Bot Active indicates that the bot connected. Now send a short test message from an allowed channel and wait for the selected character to reply.
 
----
+<figure class="doc-shot"><a href="assets/discord_gateway_chat.png" aria-label="Open full-size screenshot — A successful exchange in Discord"><img src="assets/discord_gateway_chat.png" loading="lazy" decoding="async" alt="A successful exchange in Discord"></a><figcaption>A successful exchange in Discord</figcaption></figure>
 
-## Conclusion
+A working conversation shows both sides of the exchange. Check the character name and confirm the reply appeared in the correct channel. In Servers & Dialogs, select a server, channel, or contact, refresh the list, read the history, and send a message to the selected conversation.
 
-Discord integration is a powerful tool that completely blurs the boundaries between the desktop application and your favorite messenger. The bot automatically simulates typing, monitors character limits, and allows you to stay in touch with your favorite characters from your smartphone from anywhere in the world while your home PC is running in the background.
-
----
-
-## What next?
-
-| Section | Description |
-|---|---|
-| [Image Generation](#!/course-image-generation) | How to configure image generation and make characters send you their artwork. |
-| [Local Web Interface](#!/web-interface) | How to communicate with characters from your phone via a standard browser on your local network. |
-| [Model Setup](#!/llm-setup) | Preparing AI engines for fast response generation for the Discord bot. |
+For Connection Error, check the token and connection to Discord. If the bot is active but silent, check Message Content Intent, channel permissions, allowlists, and the cooldown. Then message the same character inside Soul of Waifu to see whether the model generates replies. Choose Stop Bot when you finish. Discord Rich Presence controls your profile activity status and is configured separately.

@@ -1,100 +1,72 @@
-# Quick Start
+# First Launch
 
-> Create your first character and start chatting in just 5 minutes.
+This guide starts when you first open Soul of Waifu 3.0.0 and ends when you verify that a character can reply. The wizard asks whether to restore a backup or start with an empty library, then lets you choose where the model will run. The local and cloud setup screens belong to separate routes. You only need to follow one.
 
-To breathe life into a character, the program needs a "brain" — a language model. You can choose one of two paths:
-1.  **Cloud Models (Fast):** Run via the internet and require entering an API key.
-2.  **Local Models (Private):** Run entirely on your computer offline, requiring you to download the model to your drive.
+## 1. Open the app and start setup
 
----
+Open Soul of Waifu after [installation](#/installation). Read the welcome screen and continue. If the app opens directly to Main Hub, setup has already been completed. Pick a character from your library and skip to the conversation check below.
 
-## Step 1 — Choosing Your AI (10 Supported Providers)
+<figure class="doc-shot"><a href="assets/first_launch_1.png" aria-label="Open full-size screenshot — The welcome screen"><img src="assets/first_launch_1.png" loading="lazy" decoding="async" alt="The welcome screen"></a><figcaption>The welcome screen</figcaption></figure>
 
-Soul of Waifu comes with built-in support for **10 different AI providers**. Go to the **Settings → API & Providers** tab and choose the option that suits you best:
+## 2. Restore your data or start with a new library
 
-::: cards
-#### <i class="fas fa-globe"></i> 1. Cloud Hubs & Proxies
-*   **OpenRouter** — grants access to hundreds of models. You can select models marked as `free` (such as `DeepSeek V3 (free)`) to chat completely for free.
-*   **OpenAI-like API** — allows you to connect any third-party proxies or local servers (LM Studio, KoboldCPP, etc.).
----
-#### <i class="fas fa-cloud"></i> 2. Direct Cloud Keys
-Paste your API keys directly to work with the following AI networks:
-*   **OpenAI** (ChatGPT)
-*   **Anthropic Claude**
-*   **DeepSeek**
-*   **Grok** (xAI)
-*   **Google Gemini**
-*   **Qwen** (Alibaba)
-*   **Mistral AI**
-*   **Z.AI**
----
-#### <i class="fas fa-microchip"></i> 3. Local Execution (Local AI)
-*   **Llama.cpp** — fully autonomous execution of GGUF models on your CPU or GPU without internet or subscriptions, managed via the **Models Hub** tab.
-:::
+On the **Coming back?** screen, choose the restore option if you have prepared a `.sowpack` backup from 2.5.1. Select the file and let the restore finish. If you have not created a backup yet, return to the old app and follow the [migration guide](#/backups). After restoring, check a familiar character and at least one conversation before treating the move as complete.
 
----
+If this is your first installation or you want a fresh library, continue without restoring. In both cases, the first check is the same: make sure the selected model can send a new reply.
 
-## Step 2 — Setting Up a Local Model (if you chose Local AI)
+<figure class="doc-shot"><a href="assets/first_launch_2.png" aria-label="Open full-size screenshot — The option to restore a backup"><img src="assets/first_launch_2.png" loading="lazy" decoding="async" alt="The option to restore a backup"></a><figcaption>The option to restore a backup</figcaption></figure>
 
-If you decided to run models on your own computer, evaluate your hardware capabilities before downloading:
+## 3. Choose where the model will run
 
-### Requirements for Local Models (Q4_K_M Quantization)
+When setup asks where replies should come from, choose the route that fits your situation:
 
-| Model Size | Graphics Memory (VRAM) | System Memory (RAM) | Target Hardware |
-|---|---|---|---|
-| **7B (7 billion parameters)** | 5–6 GB | 16 GB | Laptops, budget PCs, GPUs like GTX 1060 / RTX 3050 |
-| **13B / 14B** | 9–10 GB | 32 GB | Mid-range gaming PCs, GPUs like RTX 3060 / 4060 |
-| **30B / 32B** | 20–24 GB | 64 GB | High-end PCs with GPUs like RTX 3090 / 4090 |
-| **70B / 72B** | 40+ GB | 96–128 GB | Professional workstations |
+| If you want to | Choose |
+| --- | --- |
+| Run a model on your computer | The local option. You will need to download a model that fits your hardware. |
+| Use a model from a remote service | A provider you can access or want to set up. The service processes the requests you send to it. |
 
-::: info
-**What is Quantization (Quants)?**
-AI models are extremely large. To fit them onto standard home PCs, they are compressed (quantized). 
-*   **Q4_K_M** — the golden standard. It compresses the model file by nearly 4x while preserving 99% of the original quality. We highly recommend selecting this one.
-*   **Q6_K_M** — if you have plenty of free memory. The quality is near-perfect, but the file size is larger.
-*   **Q3_K_M** — maximum compression for weaker graphics cards, with a 15-20% drop in quality.
-:::
+You can configure another option later. Use one setup for your first test so you know which model should reply and where to look if something fails.
 
-### Step-by-Step Local Model Launch:
+<figure class="doc-shot"><a href="assets/first_launch_3.png" aria-label="Open full-size screenshot — Choose how to run the model"><img src="assets/first_launch_3.png" loading="lazy" decoding="async" alt="Choose how to run the model"></a><figcaption>Choose how to run the model</figcaption></figure>
 
-1.  Navigate to the **Models Hub** tab.
-2.  Search for your model of choice (e.g., `Gemma 4` or `Qwen 3.6`).
-3.  Click the download button next to the desired quant (we recommend **Q4_K_M**).
-4.  The built-in downloader displays download progress directly in the interface. You can cancel the download at any time by clicking the "Stop" button.
-5.  After the download completes, go to **Settings → Local LLM** and choose the backend for your graphics card:
-    *   **CUDA** — for NVIDIA graphics cards.
-    *   **Vulkan** — for AMD, Intel, and integrated graphics.
-6.  Return to the **Models Hub**, find your downloaded model, and click the **Start** button. Wait for the model to load into memory.
+### Local model
 
-::: tip
-**Boosting Performance (Flash Attention):**
-In the Local LLM settings, make sure to enable the **Flash Attention** checkbox. This reduces video memory (VRAM) consumption by 25-30% during long conversations.
-:::
+Choose the local option and follow the wizard. If you want to pick a model yourself, open **Models Hub → Recommendations**. Compare the available variants by size, wait for the download to finish, then open **My Models** and load the downloaded entry. Wait for the model to be ready before you send your first message. A downloaded model is on disk and still needs to be loaded.
 
----
+<figure class="doc-shot"><a href="assets/first_launch_6.png" aria-label="Open full-size screenshot — The local model setup screen"><img src="assets/first_launch_6.png" loading="lazy" decoding="async" alt="The local model setup screen"></a><figcaption>The local model setup screen</figcaption></figure>
 
-## Step 3 — Adding a Character
+If you are unsure which variant to choose, or the model will not load into memory, see the [Models Hub guide](#/llm-setup). It shows the download and ready states you can check against your own screen.
 
-Now that the application's "brain" is configured, choose or create a character to communicate with. You have three paths:
+### Cloud provider
 
-1.  **Quick Import (Drag-and-Drop):** Simply drag and drop your character card file (in `.png` or `.json` format) from explorer directly into the application window. The card will instantly be added to your library.
-2.  **Characters Gateway:** Go to this tab, find a character you like in the built-in directory (integrated with Chub.ai), and download them in a single click.
-3.  **Create from Scratch:** Open the **Character Editor** tab. Fill in the basic fields: name, character description, scenario, and first welcome message. Click "Create Character".
+On the provider screen, select your service and complete the steps it shows. Depending on the provider, you may need to sign in or supply an API key. Select a model available to your account. If you are setting it up after the wizard, open **Settings → API & Providers**.
 
----
+<figure class="doc-shot"><a href="assets/first_launch_4.png" aria-label="Open full-size screenshot — Provider choices in the setup wizard"><img src="assets/first_launch_4.png" loading="lazy" decoding="async" alt="Provider choices in the setup wizard"></a><figcaption>Provider choices in the setup wizard</figcaption></figure>
 
-## Step 4 — Let's Go!
+**Player2 in the screenshot below is one example of a provider-specific setup.** If you choose a different service, use the connection screen and instructions for that service.
 
-1.  Navigate to the **Main Menu** tab.
-2.  Click on the card of your newly created or imported character to open the chat window.
-3.  Type a message and send it. The character will reply using your chosen language model!
+<figure class="doc-shot"><a href="assets/first_launch_5.png" aria-label="Open full-size screenshot — The Player2 setup screen"><img src="assets/first_launch_5.png" loading="lazy" decoding="async" alt="The Player2 setup screen"></a><figcaption>The Player2 setup screen</figcaption></figure>
 
----
+## 4. Pick a character
 
-## What's Next?
+A starter character from the wizard is convenient for testing your setup. You can try a conversation before creating a card. If you restored a library, pick someone you already know. If you skipped the starter selection and Main Hub is empty, add a card through [Soul Hub](#/workshop-library) or [Character Editor](#/character-creation).
 
-| Section | Description |
-|---|---|
-| [Character Creation](#!/character-creation) | In-depth breakdown of editor fields, alternative greetings, and variables. |
-| [LLM Setup](#!/llm-setup) | Configuring Llama.cpp to squeeze the maximum speed out of your PC. |
-| [Text-to-Speech](#!/tts) | How to enable voice generation and configure voice calls. |
+<figure class="doc-shot"><a href="assets/first_launch_7.png" aria-label="Open full-size screenshot — Starter character selection"><img src="assets/first_launch_7.png" loading="lazy" decoding="async" alt="Starter character selection"></a><figcaption>Starter character selection</figcaption></figure>
+
+## 5. Send a message and check the reply
+
+1. Open the character’s chat. The greeting you see may come from the character card.
+2. Send a short new message. For example, “I’ve just arrived. What’s happening here?” One line is enough for the first test.
+3. Wait for **a new character reply after your message**. That is how you know the model is responding in this conversation.
+
+<figure class="doc-shot"><a href="assets/chat_page_empty.png" aria-label="Open full-size screenshot — The chat before sending your own message"><img src="assets/chat_page_empty.png" loading="lazy" decoding="async" alt="The chat before sending your own message"></a><figcaption>The chat before sending your own message</figcaption></figure>
+
+<figure class="doc-shot"><a href="assets/chat_page_first_user_message.png" aria-label="Open full-size screenshot — A conversation after the first user message"><img src="assets/chat_page_first_user_message.png" loading="lazy" decoding="async" alt="A conversation after the first user message"></a><figcaption>A conversation after the first user message</figcaption></figure>
+
+### If you see a greeting but get no new reply
+
+- **Local setup:** in Models Hub, check that the model is loaded and ready. If loading fails, try a smaller model or check available memory using the [models guide](#/llm-setup).
+- **Cloud setup:** check the dialogue provider, whether the model is available, and the wording of the error. If the service denies access, check your credentials and that your account can use the selected model.
+- **After migration:** first test the current model or provider with a short message. If the old characters and chats are visible but you get no new reply, that alone does not mean the restore failed.
+
+Once you have a reply, explore [chat and story branches](#/chat-and-voice), [set up a voice](#/tts), or [create your own character](#/character-creation).

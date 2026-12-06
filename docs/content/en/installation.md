@@ -1,78 +1,66 @@
 # Installation
 
-> A simple step-by-step guide to installing Soul of Waifu and system requirements.
+This guide helps you choose a Soul of Waifu 3.0.0 build, install or open the app, and verify that it starts. To set up a dialogue model and meet your first character, continue with [Quick Start](#/quick-start).
 
-::: tip
-**No coding required:** You do not need any knowledge of Python, command lines, or Git. The entire process is fully automated and takes only a few minutes.
-:::
+## Before you install
 
----
+If you already use **2.5.1**, open the old app and export a `.sowpack` backup. Keep it outside the old installation folder. On the first launch of 3.0.0, the setup wizard offers to restore a backup. Keep your original archive and old installation until you have checked your characters and conversations in the new version. [Migration guide](#/backups).
 
-## System Requirements
+Start with **8 GB of RAM**. For larger local models, **16 GB or more** is recommended. Model downloads are separate from the installer. Check the size of the selected variant in Models Hub and make sure you have enough disk space. If you choose a cloud model, you can have your first conversation without downloading a local model. [Models and providers](#/llm-setup).
 
-Before starting the installation, ensure your computer meets the minimum system requirements:
+## Download the right file
 
-| Hardware | Minimum Requirements | Recommended |
-|---|---|---|
-| **Operating System** | Windows 10 / 11 (64-bit) | Windows 10 / 11 (64-bit) |
-| **System Memory (RAM)** | 8 GB | 16 GB or more |
-| **Graphics Card (GPU)** | Any integrated or discrete GPU | NVIDIA with CUDA support (6 GB+ VRAM) |
-| **Disk Space** | 10 GB of free space | Fast SSD drive |
-| **Network** | Internet for initial setup | High-speed connection (for downloading models) |
+Open the [official release on GitHub](https://github.com/jofizcd/Soul-of-Waifu/releases/latest). For this guide, check that the release title shows **3.0.0** or later. Look for the **Assets** list below the release notes.
 
----
+| System | File to pick |
+| --- | --- |
+| Windows 10 / 11 | The installer ending in `-setup.exe`. |
+| Linux | `.AppImage` to launch the app from a file, or `.deb` if your system supports DEB packages. |
+| macOS 12+ | The `.dmg` disk image. If builds are listed by processor, choose the one for your Mac. |
 
-## Step-by-Step Installation Process
+**Source code (zip)** and **Source code (tar.gz)** are source archives. Use a package from the table to install the app. If multiple builds are listed for your operating system, compare their names and architecture with your computer’s About screen. If **Assets** has no matching build, check the release notes or ask [support](#/support) about availability.
 
-### Step 1 — Downloading the Application
-You can download the program archive in two ways:
-1.  **Via the Official Website:** Go to the website and click the **"Download for Windows"** button.
-2.  **Via GitHub:** Go to the [GitHub Releases page](https://github.com/jofizcd/Soul-of-Waifu/releases) and download the `.7z` archive of the latest version.
+## Windows
 
-### Step 2 — Extracting the Archive
-1.  Move the downloaded archive to the folder where you want to keep the program permanently.
-2.  Extract the archive using any file archiver (such as 7-Zip or WinRAR).
+1. Open Downloads and run the `-setup.exe` you downloaded.
+2. Follow the installer prompts. If you choose a different installation location, make a note of it.
+3. Open **Soul of Waifu** from the Start menu. If you are updating and still have an old shortcut, verify the version shown in the app after launch.
 
-::: warning
-**Important Rule for Paths:** The path to the folder containing the program **must not** contain spaces or Cyrillic (Russian) characters.
-*   *Incorrect:* `C:\Games\Soul of Waifu\`
-*   *Correct:* `C:\Games\Soul-of-Waifu\`
-:::
+If Windows blocks the launch, check where you downloaded the file and read the exact warning. If the download was incomplete, get it again from **Assets**. If the system reports malware, stop and contact [support](#/support) with the filename and exact message.
 
-### Step 3 — Running the Installer
-1.  Open the extracted folder.
-2.  Locate the `installer.bat` file and run it by double-clicking.
+## Linux
 
-::: danger
-**Do NOT run the installer as Administrator!**
-Running the script with admin rights forces Windows to change the working directory to the system folder (`C:\Windows\System32`), which will break the setup. Run it with a standard double-click.
-:::
+### AppImage
 
-3.  In the terminal window that opens, select your preferred PyTorch version:
-    *   Choose **CUDA** — if you have an NVIDIA graphics card.
-    *   Choose **CPU** — if you have an AMD, Intel, integrated GPU, or a weak CPU.
-4.  Wait for the setup to complete. This will take a few minutes depending on your internet connection speed.
+1. Save the `.AppImage` in the folder you intend to run it from.
+2. Open the file’s properties. Under permissions, allow it to run as a program. The label depends on your file manager.
+3. Double-click the file. If you prefer the terminal, open it in the folder containing the AppImage and run the following, replacing the example filename with the actual one:
 
-::: info
-**Installation Warnings and Errors:**
-During this process, the console may display library compatibility or version conflict warnings (most commonly regarding `rvc-python` or generic `pip` dependency resolution).
-**This is completely normal.** The installer automatically handles these conflicts and completes the configuration, and these warnings will disappear over time as the library ecosystem stabilizes. Just make sure your internet connection remains stable during the installation.
-:::
+```bash
+chmod +x "./Soul-of-Waifu.AppImage"
+"./Soul-of-Waifu.AppImage"
+```
 
-### Step 4 — Launching the Application
-Once the installer automatically closes, the program is ready for its first run:
-1.  Locate `start.bat` (or `Soul of Waifu.exe`) in the folder and launch it.
-2.  Wait for the graphical user interface to load.
+If no window opens, running the file in a terminal can show the error. [AppImage quickstart](https://docs.appimage.org/introduction/quickstart.html).
 
----
+### DEB
 
-## What to do with Antivirus False Positives?
+If your system supports DEB packages, open the downloaded package in your system’s app installer. Once installed, find **Soul of Waifu** in the application menu. If the installer reports an incompatibility, verify that the package architecture and format match your distribution. The official AppImage is another option if one is available for your computer.
 
-Some antiviruses (including Windows Defender) might flag `.bat` and `.exe` files as suspicious. This happens because the program executes local terminal scripts and deploys a local Python virtual environment to run AI networks directly on your hardware.
-*   If your antivirus blocks the files, simply add the application folder to your **exclusions list**. The source code is completely open-source, and you can audit every single line of our scripts on GitHub.
+## macOS
 
----
+1. Open the downloaded `.dmg`.
+2. If the image shows the app next to an **Applications** shortcut, drag Soul of Waifu into **Applications**. Follow any other installation instructions included in the disk image if the layout differs.
+3. Launch Soul of Waifu from **Applications**. You can eject the disk image afterward.
 
-## What's Next?
+If macOS will not open the app, read the exact message and check that your file came from the official release and matches your Mac. macOS distinguishes an unverified developer, a damaged file, and a security threat. [Apple’s guide to app alerts](https://support.apple.com/en-us/102445).
 
-Proceed to the [Quick Start](#!/quick-start) section to import and configure your first character.
+## Verify the first launch
+
+Installation is complete when the setup wizard or the main window opens. Review the terms shown in the app. Then choose the route that applies to you:
+
+- **Starting fresh:** follow [Quick Start](#/quick-start) until your first new character reply.
+- **Migrating from 2.5.1:** select restore and open your `.sowpack`. After restoring, open a familiar character and check at least one conversation. [Backups and migration](#/backups).
+- **The app opens but the character stays silent:** check whether a local model is loaded into memory or the chosen cloud model is available. [Model setup](#/llm-setup).
+
+Before updating or uninstalling, save a fresh backup of anything you want to keep in **Settings → Backup & Migration**. If the app never opens, record the release version, installer filename, operating system, and exact error. Include them when contacting [support](#/support).

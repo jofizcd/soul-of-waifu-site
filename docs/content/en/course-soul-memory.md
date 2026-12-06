@@ -1,97 +1,54 @@
-# Soul Memory Module
+# Soul Memory
 
-> Guide to long-term memory architecture: 4 levels of data storage, emotional decay, memory self-healing, and choosing cognitive profiles.
+Soul Memory shows what a character has retained about themselves, their conversation partner, and events. After a scene, you can review an emotional state, check a promise, find an episode, or correct a fact. Memory entries are separate from the transcript. They may appear later and do not have to repeat every line.
 
-Standard AI chatbots suffer from "amnesia": they only see the last 15–20 messages, and everything that happened before that disappears without a trace. To solve this problem, Soul of Waifu features an innovative built-in module called **Soul Memory**.
+Continue the scene with Mara and Ivo. Ivo promises to return to Dock 7 tomorrow with a wiring diagram. This gives you an event you can recognize when checking how Mara feels, whether a promise was recorded, and how the event appears in the Chronicle.
 
-Instead of primitive keyword searches for old lines, this system operates as a full-fledged virtual brain. It continuously analyzes the subtext of your communication, tracks relationship development, shifts the character's emotional state, and keeps their personal diary.
+## Open memory for the right character
 
----
+Open **Soul Memory** from chat and verify the character shown at the top. If there is little data, play a short scene with a recognizable event. **Reflect Now** in the top toolbar requests a manual memory update. Wait for the result. If the interface shows that messages are still accumulating, automatic consolidation may not be due yet. Use **Reflect Now** in manual mode. A no-change result means this pass did not record significant new information.
 
-## Four Levels of Cognitive Memory
+## Inner World — what is happening with the character
 
-All information regarding your communication is isolated within each character's private folder and organized across four independent storage levels:
+Use **Inner World** to review emotional state and related details, such as what the character wants, fears, or is starting to do habitually. Look there for facts they hold about themselves as well. Compare the view before and after a meaningful scene. Mara may still be calm while starting to worry that an important repair will be delayed again.
 
-::: cards
-#### <i class="fas fa-user-gear"></i> 1. Inner World (MEMORY.md)
-Your companion's subjective psychology. This stores their core personality, active mood (dominant emotion and its intensity), internal mental tension, and their secret agenda in the conversation right now (e.g., *"hiding embarrassment behind forced rudeness"*). This data is constantly fed into the AI's system prompt.
----
-#### <i class="fas fa-user-vcard"></i> 2. Relationship Profile (USER.md)
-A detailed dossier on you. It records your role in the story, your physical and social attributes, habits, tastes, as well as the promises you have made to each other. It also tracks the character's trust level toward you (ranging from wary to deeply bound).
----
-#### <i class="fas fa-box-archive"></i> 3. Topical Archive (Episodes)
-Separate text files inside the `topics/` folder dedicated to specific subjects. If you mention a new city, find an ancient artifact, or meet an NPC, the system will create a small "card" for this topic. When you speak of this object or place again, the character instantly retrieves the file from the archive and remembers all the details.
----
-#### <i class="fas fa-book-open"></i> 4. Character's Personal Diary
-Intimate entries that the character writes for themselves at the end of each day. The diary is written strictly in the first-person (*"I"*) and describes the character's pure emotions about you and how you made them feel that day. These files are protected from editing and are closed to direct AI prompts during dialogue.
-:::
+<figure class="doc-shot"><a href="assets/soul_memory_window_1.jpg" aria-label="Open full-size screenshot — Soul Memory overview before reviewing an entry"><img src="assets/soul_memory_window_1.jpg" loading="lazy" decoding="async" alt="Soul Memory overview before reviewing an entry"></a><figcaption>Soul Memory overview before reviewing an entry</figcaption></figure>
 
----
+The screenshot shows the selected character at the top, **Calm** in the center, and wants, fears, and a forming habit below. These describe what is currently recorded in memory. Put an enduring trait in the [character card](#/character-creation) if it should be available from the first line.
 
-## How It Works: The Background Memory Pipeline
+## Bonds — relationships, habits, and promises
 
-The process of analyzing dialogue and rewriting memory files takes place seamlessly in the background during your conversations.
+In **Bonds**, review how the character sees the conversation partner: who they are to each other, what the character knows about them, and how the relationship is described. Read the text alongside any scores. A changed number alone does not tell you which event contributed to it.
 
-### 1. Message Accumulation (Batch Analysis)
-Rewriting memory files after every single sent word would be too slow and resource-heavy. Therefore, the system operates on the **accumulation principle**. By default, the program compiles a batch of **4 messages** (the batch size can be changed in the settings). Once the batch is full, an asynchronous background processing pipeline is triggered.
+If a promise appears, check its wording. “Ivo promised to bring the diagram” is different from “Ivo already brought the diagram.” Add a promise manually if needed. You can mark one as kept or broken and reopen it. Mark it after the actual event so an old commitment does not appear unresolved. Check preferences, milestones, and debts when they are relevant to the scene and present in the view.
 
-### 2. Three Agents of the Mind
-Three invisible AI agents participate in processing the accumulated dialogue batch, each responsible for its own task:
+<figure class="doc-shot"><a href="assets/soul_memory_window_2.jpg" aria-label="Open full-size screenshot — A detailed state view in Soul Memory"><img src="assets/soul_memory_window_2.jpg" loading="lazy" decoding="async" alt="A detailed state view in Soul Memory"></a><figcaption>A detailed state view in Soul Memory</figcaption></figure>
 
-*   **The Analyst (Router Agent):** Studies the psychological subtext of your recent responses. It decides if the character's attitude toward you has shifted, which emotion is currently dominant, and rewrites the `MEMORY.md` and `USER.md` index files.
-*   **The Archivist (Archivist Agent):** Scans the dialogue for the emergence of new important entities (locations, names, items). If any are found, it creates new card files in the archive or complements existing ones.
-*   **The Diary Writer (Diary Agent):** Sits down at the desk and writes a brief (2 to 4 sentences), honest entry into the character's diary, reflecting their genuine feelings about the past day.
+The screenshot shows the partner at the top and the relationship dynamics and scores below. **Promises** sits underneath. Read the relationship text, then check the promises separately: each answers a different question about what has been retained.
 
-::: tip
-**Smart Semantic Search (Topic RAG):**
-If your topical archive expands (exceeding 4 files), the program enables **RAG** technology. Utilizing the lightweight local embedding model `all-MiniLM-L6-v2`, the system encodes your recent responses into vectors, matches them against the archive, and loads only the 3 most relevant topics into the AI context, saving your PC's RAM.
-:::
+## Chronicle — topics, episodes, and the diary
 
----
+Open **Chronicle** to revisit an event. Search for the topic and use the filters to separate episodes from diary entries. Select a row on the left to read it on the right. The diary is written from the character’s perspective, so it may present an impression of the scene rather than a transcript.
 
-## Living Cognitive Brain Mechanics
+Use **New Topic** to add an event with a name and a description. Available records can be edited and saved or removed after confirmation. **Write Diary Entry**, when shown, requests a diary entry. Read the result before relying on its details in the next scene.
 
-To make the character feel like a real person, two unique mathematical systems are built directly into Soul Memory:
+<figure class="doc-shot"><a href="assets/soul_memory_window_3.jpg" aria-label="Open full-size screenshot — An expanded Soul Memory record"><img src="assets/soul_memory_window_3.jpg" loading="lazy" decoding="async" alt="An expanded Soul Memory record"></a><figcaption>An expanded Soul Memory record</figcaption></figure>
 
-### 1. Natural Emotional Decay
-If you have a fight with the character, the Analyst will record resentment or anger in the `MEMORY.md` file. However, emotions cannot last forever.
+The screenshot shows the list on the left, filters at the top, and a selected day’s entry on the right. Find your own repair scene and check that it distinguishes Ivo’s promise from an action he already completed. If the detail will matter in a new chat, also check which memory you intend to carry over.
 
-An emotional decay counter runs inside the system. If you behave in a friendly manner during subsequent communication cycles and the topic of the argument is no longer brought up, the counter increments. On step 3, the AI automatically softens the locked emotion, transitioning it into calmness, slight sadness, or contemplation. The character gradually "cools down" on their own, just like a real person.
+## Files — advanced manual editing
 
-### 2. Memory Self-Healing
-Sometimes AI models contradict themselves: in the beginning of a chat, a character might state they are afraid of heights, but 100 messages later suddenly claim they dream of skydiving.
+**Files** lets you inspect or edit memory files directly. Start in the visual tabs for ordinary edits. If you need to change a file, make a [backup](#/backups), choose the matching file tab, and edit only the text you understand. Save and inspect the result in the visual view. Discard an unsaved change if needed. If a file changed outside the app, reload it from disk and check which version appears.
 
-The Soul Memory system constantly cross-checks new messages with established facts in `MEMORY.md` and `USER.md`. If a direct contradiction is detected, the Analyst resolves it, prioritizing the most recent event, rewrites the outdated fact, and records the correction in a dedicated **healing log**. This prevents logical gaps and lapses in your companion's memory.
+<figure class="doc-shot"><a href="assets/soul_memory_window_4.jpg" aria-label="Open full-size screenshot — Another populated view in Soul Memory"><img src="assets/soul_memory_window_4.jpg" loading="lazy" decoding="async" alt="Another populated view in Soul Memory"></a><figcaption>Another populated view in Soul Memory</figcaption></figure>
 
----
+The screenshot shows **MEMORY.md** selected. Notice the file tabs and the discard and save controls below the editor. The folder shortcuts show where the corresponding material is kept. For a single habit or promise, return to its record in the visual interface.
 
-## Cognitive Profiles (Operation Modes)
+## Correct a fact, start a branch, or troubleshoot
 
-Since running background agents requires CPU and GPU resources, you can choose one of 4 memory operation modes in the settings depending on your PC's hardware capabilities:
+- **Wrong fact:** edit the relevant entry or use **Forget Facts** to select only the facts you want to remove. Check the selection before confirming. Forgetting a fact does not remove its text from the chat. The model can still see that text if it is in recent messages.
+- **New conversation or branch:** if offered clean memory or a copy of the current chat, choose what fits the story. Starting a branch with clean chat memory keeps the character’s shared memory. [Chat branches](#/chat-and-voice).
+- **Memory is still empty:** confirm the selected character and conversation, play a concrete event, and check consolidation status. If automatic consolidation is disabled, try **Reflect Now**.
+- **An update reports an error:** note the message, check the [model or provider](#/llm-setup), and retry after a short scene. If the event log is visible, check its latest entry. Clearing the log removes log entries and does not repair memory.
 
-| Profile | Operation Mode | What's Enabled | Suitable Hardware |
-|---|---|---|---|
-| **"Full Synchronization"** | Maximum | All features are active: updates `MEMORY.md`, `USER.md`, creates topical archives, and writes diaries. | High-end PCs with powerful graphics cards. |
-| **"Soul Link"** | Optimal | Updates only `MEMORY.md` and `USER.md` files, and writes the personal diary. Topical archives are disabled. | Perfect balance for mid-range gaming systems. |
-| **"Mind Spark"** | Economical | Updates only the `MEMORY.md` and `USER.md` index files. Diaries and archives are disabled. | Energy-efficient mode for laptops. |
-| **"Reflection Flow"** | Creative | Base memory files and the relationship profile are not overwritten, but the companion faithfully writes a diary entry at the end of each day. | For budget PCs or preserving a static personality. |
-
----
-
-## What is the Main Difference from Standard Chatbots?
-
-Thanks to Soul Memory, your companion gains a **long-term personal core**:
-*   They can remember a promise you made three weeks ago and remind you of it.
-*   They will harbor resentment over yesterday's actions and meet you coldly the next time you launch the program.
-*   Their trust develops dynamically: from cold distrust to deep affection based on the real experience of your interactions.
-*   You can read their secret diary at any moment to better understand their true feelings hidden behind a mask of politeness or coldness.
-
----
-
-## What's Next?
-
-| Section | Description |
-|---|---|
-| [LLM Setup](#!/llm-setup) | Choosing cognitive profiles, configuring memory batch sizes, and Llama.cpp optimization. |
-| [Text-to-Speech](#!/tts) | Configuring TTS engines, voice cloning, and RVC processing. |
-| [Avatars](#!/avatars) | Connecting Live2D and VRM models, setting up LipSync, and emotional states. |
+Use a [lorebook](#/course-lorebooks) for persistent setting rules and a [state variable](#/course-custom-variables) for a number or flag that changes during a scene. Soul Memory is especially useful for seeing **what the character took away from a conversation you already played**.

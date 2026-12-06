@@ -1,97 +1,44 @@
-# User Personas
+# Personas — define your role in the conversation
 
-> How to correctly configure the player profile, avoid confusion with gender and appearance in dialogue, and link different roles to characters.
+A persona describes **the role you play**. The character card defines who replies to you. The persona tells that character who they are talking to. Mara from the [Character Editor guide](#/character-creation) stays an orbital station mechanic. With one persona, you meet her as a new inspector. With another, you can speak as a technician she has known for years.
 
-In roleplay interaction with AI, the quality of responses depends not only on how well the character card is designed, but also on how well the model understands **exactly who** it is conversing with.
+Use a persona for information that matters across turns: your name, role, relationship to the crew, or circumstances the other character should take into account. For an ordinary conversation, one saved persona with a name is a good starting point.
 
-For this, Soul of Waifu uses a tool called **User Personas** — your digital avatar in the eyes of the language model.
+## 1. Create a persona in Workshop
 
----
+1. Open **Workshop → Personas**.
+2. Select **New persona** and enter the name you want the character to use. For this example, enter **Ivo**.
+3. In **Persona description & biography**, add the facts that matter to the other character. Optionally upload a profile picture or enter an avatar URL. The avatar is optional. The app suggests a square 256 × 256 image.
+4. Select **Save** and check that the persona appears in the library. To revise it later, select its name in the list and save again.
 
-## What is a Persona?
+<figure class="doc-shot"><a href="assets/user_personas.png" aria-label="Open full-size screenshot — Persona profile in the editor"><img src="assets/user_personas.png" loading="lazy" decoding="async" alt="Persona profile in the editor"></a><figcaption>Persona profile in the editor</figcaption></figure>
 
-A **Persona** is a player profile consisting of a display name, an avatar, and a text description of your appearance, character, gender, age, and role in the story.
+### Write the details the scene will use
 
-::: warning
-**The Main Issue with AI Chatbots — Loss of Context about the User:**
-If you do not use a Persona, language models will eventually start to confuse your gender, make assumptions about your hair color, age, or social status depending on how the conversation progressed. A Persona rigidly locks your parameters for the AI.
-:::
+For a first scene, cover three things: **who you are**, **how you know the other character**, and **what they should know before you speak**.
 
----
+> Ivo is a new dock inspector. This is his first visit to the station, and he has never met Mara. His pass gets him into the hangar, but he needs a mechanic to accompany him to the damaged lift.
 
-## Advantages of the Multi-Persona System
+That description gives Mara a reason to introduce herself and offer an escort. “Ivo is already friends with Mara” would create a different starting point. Put only facts you want to be established in the scene. Write one-off actions, such as “Ivo holds out his pass,” in the current message. If the access rule applies to everyone in the setting, put it in a [lorebook](#/course-lorebooks) so it can be reused.
 
-Unlike simple AI interfaces where only one global user profile is available, in Soul of Waifu you can create an unlimited number of personas and manage them flexibly:
+The persona name can fill the `{{user}}` macro in a card. “Welcome, {{user}}” can become “Welcome, Ivo.” A greeting written as “Welcome, Alex” already contains a fixed name and will not be changed by selecting Ivo. The description can also be part of the model request. Fictional, scene-relevant details are usually sufficient for roleplay.
 
-::: cards
-#### <i class="fas fa-arrows-spin"></i> Switching Masks for the Setting
-Create a standard persona (with your real name and appearance) for everyday communication with your desktop companion, a fantasy knight for text-based RPGs in Soul Stage, and a cyber-detective for noir plots.
----
-#### <i class="fas fa-link"></i> Binding to Characters
-You can bind a specific persona to a specific character card. When launching a chat, the application automatically activates the correct mask, saving you from having to switch profiles manually.
----
-#### <i class="fas fa-users"></i> Group Chat Simulation
-Within a single dialogue, you can switch your active persona "on the fly." This allows you to play out actions on behalf of different heroes, temporarily changing the mask right in the middle of an active roleplay scene.
-:::
+## 2. Select the persona in chat
 
----
+1. Open Mara’s chat and use the persona selector near the message composer. Search by name or description if the list is long.
+2. Select Ivo and check the confirmation that the persona changed. If you need a new role, the picker can take you to the Personas editor.
+3. Send a message where the role matters: “I’m the new dock inspector. Who can accompany me to the lift?” A useful answer treats you as a newcomer and takes the escort requirement into account. The model does not need to repeat the biography word for word.
 
-## How the Persona Editor Works
+<figure class="doc-shot"><a href="assets/user_personas_chat.jpg" aria-label="Open full-size screenshot — Persona selection during a conversation"><img src="assets/user_personas_chat.jpg" loading="lazy" decoding="async" alt="Persona selection during a conversation"></a><figcaption>Persona selection during a conversation</figcaption></figure>
 
-To create or edit a persona, navigate to the **Roleplay Editor** section (in the left sidebar) and open the **Personas** tab.
+## 3. Choose between the chat, the default, and the card binding
 
-![Persona Editor](assets/sc_personas_1.png)
-*Persona creation interface: fields for entering name, avatar, and role description*
+- **In a particular chat**, select a persona manually when you want to play that exchange as someone else.
+- **In the Personas editor**, use **Set as default** for the profile you normally want to start with. Check the active persona in chat whenever a specific role matters.
+- **In a character card**, use **Bindings & Media → User Persona** to associate a role with that character. For example, you can design Mara for a story with Ivo. After changing the binding, open the relevant conversation and check the persona shown there.
 
-When you click the add button, three key fields will open before you:
-1.  **Avatar:** Your visual representation in the chat message bubbles (supported formats: JPG, PNG).
-2.  **Display Name (`Name`):** The name the character will address you by in dialogues (it is automatically substituted in place of the `{{user}}` macro).
-3.  **Description (`Description`):** A text block revealing your personality to the neural network.
+Switching roles mid-scene leaves earlier messages in the conversation. To compare two personas under the same conditions, open a fresh chat with each persona and use the same opening situation.
 
----
+## If the character gets your role wrong
 
-## Golden Rules of Writing a Persona Description
-
-For the model to understand your profile with 100% accuracy, write your description in accordance with modern prompt engineering rules:
-
-### 1. Write in the Third Person via the `{{user}}` Macro
-*   **Bad (first person):** *"I am a guy with dark hair, I am 25 years old, I love Soul of Waifu..."* (Using the word "I" often confuses local LLMs — the model might decide these are its own thoughts and start adopting your traits).
-*   **Great (third person):** *"{{user}} is a dark-haired twenty-five-year-old guy. Enthusiastic about roleplaying games with neural networks, enjoys conversing on any topic."*
-
-### 2. Use XML Structuring
-2026-generation models are exceptionally well-trained to work with XML tags. Wrap the description in tags so the model clearly separates your parameters from the chat history.
-
-*Example of an ideal persona description:*
-```xml
-<user_profile>
-Name: {{user}}
-Age: 28
-Gender: Male
-Appearance: Short, hunched from long hours over books. Sparse gray hair braided into a pigtail, thick round glasses on the bridge of his nose. Eyes are green, coming alive only when something of interest is mentioned. Dressed in multi-layered, sun-faded clothes tied with laces instead of buttons.
-Personality: Conversational only about his own field. Treats practical matters with slight annoyance, viewing them as distractions from what is important. Cannot tolerate loud noises and hasty conclusions.
-</user_profile>
-```
-
-### 3. Maintain a Token Diet (Keep it Brief)
-Do not write giant 10-page biographies. The AI model must process your persona description **with every single request**.
-*   Optimal description size: **300–600 characters** (roughly 2–4 concise sentences or a structured XML list). This conserves context window space and prevents cluttering the AI's attention with secondary details.
-
----
-
-## What to Do If the AI Ignores You or Confuses Details?
-
-If the character in the chat persistently calls or describes you differently from what you wrote in your persona:
-
-1.  **Check the correctness of the macro:** Ensure that you are using the same name in the persona description and on the main website, and that the `{{user}}` macro is present in the description text.
-2.  **Change priority in the System Prompt Editor:**
-    In Soul of Waifu, you can navigate to the system prompt settings and physically move the **Persona Information** block closer to the end (closer to the chat history). The closer your persona description is to the latest messages, the higher priority it holds for the neural network's attention.
-
----
-
-## What's Next?
-
-| Section | Description |
-|---|---|
-| [System Prompt](#!/course-system-prompt) | How to configure global instructions and manage the layout of data blocks. |
-| [Lorebooks](#!/course-lorebooks) | Mechanics of dynamic lore connection and creating an active game world. |
-| [Soul Memory](#!/course-soul-memory) | How the Soul Memory long-term memory is structured and the character's personal diaries. |
+Check the active persona, then read the card and the beginning of the conversation for a fixed name or a conflicting fact. Reduce the persona to a few relevant details and retest in a fresh chat. If Mara speaks for Ivo even though you want to control him, add a rule to the [system prompt](#/course-system-prompt): “Leave Ivo’s decisions and actions to the player.” The persona supplies the player’s identity. The narration rule tells the model who controls their actions.

@@ -1,128 +1,58 @@
-# Variables and States
+# State Variables
 
-> Guide to deterministic game mechanics: two-level storage architecture, adaptive HUD, automatic AI command parser, and step-by-step update lifecycle.
+A variable tracks something that **changes during a particular conversation**, such as the lift’s status, the number of clues, or a character’s level of trust. The card defines the starting value, and you can inspect what happened to it after a turn. Variables are useful when the same value matters several times and could be lost among the messages.
 
-The custom state variables system in Soul of Waifu is a deterministic game mechanic that allows you to turn regular text communication with a character into an interactive novel, RPG, or dating simulator without writing a single line of code.
+Use a [lorebook](#/course-lorebooks) for a standing fact about the setting, and [Soul Memory](#/course-soul-memory) to review retained events or relationships. Here we will define one piece of scene state and test when it changes.
 
-This system works exclusively within a single text chat with a character, providing a role-play process with numerical and logical tracking of parameters on a special panel (HUD) in real time.
+## 1. Make a variable for the damaged lift
 
----
+Open Mara in **Character Editor → State Variables** and choose **Variable**. Mara and Ivo want to open the lift, but it needs an inspection first.
 
-## What Makes This Mechanic Powerful and Unique?
+| Field | What to use in this example |
+| --- | --- |
+| **Name** | `lift_status`. Choose a short Latin-letter name you can recognize later. |
+| **Type** | **Choice (enum)**, with `closed, inspected, open` as its options. |
+| **Starting value** | `closed`. Choose the value that fits the opening; put that initial option first when defining the list. |
+| **Belongs to** | **Shared**. The lift is part of the scene and matters to both participants. |
+| **Category and icon** | Optional ways to find the value in the chat panel. Try category `scene`. |
 
-In traditional role-playing shells, managing variables (such as affection levels or player health) is a massive headache for the creator. Authors are forced to write complex Javascript macros, set up cumbersome Quick Replies, manually write regular expressions to intercept text, or install third-party extensions that break after the very first program update.
+Add an **English prompt template**, using `{value}` where the current value should appear:
 
-### In Soul of Waifu, everything is set up much simpler and more reliably:
-*   **Complete No-Code:** You configure variables in a convenient visual editor. Just choose a name, an icon, and a range of values.
-*   **Automatic HUD:** The program itself calculates sizes, alignment, and smoothly animates progress bars during changes without taxing the CPU.
-*   **AI Interceptor and Sanitizer:** The application backend automatically intercepts model commands, cleans JSON markup from typical AI typos (such as cutting out incorrect "plus" signs before numbers), and saves files to disk without risking damage to the chat history.
+> Cargo lift status: {value}. Change closed to inspected only after a completed inspection. Change inspected to open only after someone opens the lift. Plans and questions do not change the status.
 
----
+Save the card. Leave the value visible in the panel and prompt for the first test. An empty template does not tell the model the value through this instruction. The `{value}` placeholder makes it available inside the line you write.
 
-## 1. Two-Level Storage Architecture
+## 2. Test two turns in a new chat
 
-The system is split into two isolated levels, which guarantees structural stability and protects user progress from mixing up:
+Open a fresh conversation so it starts with the value you configured. Find the state panel. The screenshot shows how values can appear next to the conversation.
 
-### Variable Template (At the Character Level)
-The configuration of the variable schema is described in the character settings file under the `sow_variables` tab. This is where metadata is fixed: unique text identifier (`id`), display name (`name`), data type (`type`), range of values (`min`/`max`), HUD icon (`icon`), default value (`default`), and system prompt template (`prompt_template`).
+<figure class="doc-shot"><a href="assets/chat_page_custom_variables.jpg" aria-label="Open full-size screenshot — Story state alongside the chat"><img src="assets/chat_page_custom_variables.jpg" loading="lazy" decoding="async" alt="Story state alongside the chat"></a><figcaption>Story state alongside the chat</figcaption></figure>
 
-### Runtime State (At the Specific Chat Level)
-The current live values of variables are written to the `variables_state` dictionary inside the specific chat object (`chats` → `Chat ID`).
-*   **Progress Isolation:** If you communicate with a character in one chat branch where you accumulated a high level of trust, and then create a new dialogue branch, the variables in the new branch will start their countdown from default values. Progress is strictly tied to a specific conversation and is not transferred between different chats of the same character.
+1. Write, “Let’s inspect the lift before opening it.” This is a plan, so the expected value is still `closed`.
+2. In the next turn, establish the completed action: “Mara and Ivo finish the inspection. The lift is still closed.” The expected state is `inspected`.
+3. Compare the panel and the change notice. The notice shows what was recorded even if the model describes it differently in prose.
 
----
+<figure class="doc-shot"><a href="assets/chat_page_custom_variables_changed.png" aria-label="Open full-size screenshot — Example state change notifications"><img src="assets/chat_page_custom_variables_changed.png" loading="lazy" decoding="async" alt="Example state change notifications"></a><figcaption>Example state change notifications</figcaption></figure>
 
-## 2. Data Types and HUD Visualization on the Chat Panel
+If a plan triggers the change too soon, make the completion condition more specific. Test both lines again in a fresh conversation. Updates depend on how the model interprets the scene, so compare both the panel and the reply.
 
-The chat interface dynamically deploys a horizontal HUD panel directly beneath the chat header. Depending on the variable type, the renderer selects the corresponding widget:
+## 3. Pick the right type
 
-::: cards
-#### <i class="fas fa-heart"></i> int (Integer Value)
-Displayed as a flat progress bar and a text indicator of the numerical balance (for example, 45/100). The appearance of the bar adapts to the variable's meaning using linear gradients:
-*   **heart** (Love, Relationships): pinkish-red gradient.
-*   **coin, star** (Currency, Luck): golden-yellow gradient.
-*   **sword, shield** (Combat, Defense): steel gray-blue gradient.
-*   **Any other icons:** sky-blue gradient.
----
-#### <i class="fas fa-toggle-on"></i> bool (Boolean Value)
-Displayed as a compact text badge with values of YES or NO. When True, the badge is highlighted with a muted green color; when False, with red.
----
-#### <i class="fas fa-list-ul"></i> list (Lists and Inventory)
-Used to track arrays of strings (for example, inventory: Steel Sword, Health Potion). Displayed as a comma-separated list of items with line wraps disabled, protecting the HUD from visual overflow and vertical stretching.
----
-#### <i class="fas fa-font"></i> str (String Value)
-Used to fix text statuses (for example, the player's current faction or their social status in the plot).
-:::
+| Type | When to use it |
+| --- | --- |
+| **Note (memo)** | Short changing text such as Mara’s mood or the status of communications. The character limit controls how much of the value reaches the model. |
+| **Integer (int)** | Whole-number values such as health, credits, or spare parts. You can set minimum and maximum bounds. |
+| **Scale (float)** | Values that change in fractional steps, such as anxiety on a 0–10 scale. |
+| **Counter** | Repeated events such as inspections, clues found, or days traveled. Specify which action counts. |
+| **Choice (enum)** | One value from a fixed list, as with the lift. Separate the available options with commas. |
+| **Collection (list)** | Several items, such as clues or inventory. Check the contents after adding or removing an item. |
+| **Flag (bool)** | A yes/no state, such as lights on or permission granted. |
+| **Date** | A date in `YYYY-MM-DD` format, such as the day the inspectors arrive. |
 
----
+## 4. Set ownership and visibility separately
 
-## 3. Value Modification Logic and Runtime Animations
+Choose **Character** for Mara’s state, **Player** for Ivo’s, and **Shared** for the lift or other scene facts. If the model mixes up who is injured or holding an item, check the owner before rewriting the template.
 
-The method for modifying variable values on the backend processes mathematical and logical instructions sent by the language model or entered manually:
+**Hide from panel** removes the value from the chat display. **Hide from prompt** removes it from the model context through this control. Hiding a variable does not delete it or remove a fact already stated in the conversation. To reuse a tested group of variables in other cards, use **Save set**.
 
-### Mathematical Boundaries (Clamping)
-For numerical types (int), the backend automatically ensures that the value does not go beyond the limits of the specified min and max range. Any attempt to set a value above or below the limit will be forcibly "clamped" to the extreme points, preventing interface bugs (such as negative health or 120% love).
-
-### List Management Mechanics (Prefixes + and -)
-For lists (list), a convenient change parser is implemented. Instead of overwriting the entire array, the model can send pinpoint instructions:
-*   **+Steel Sword** — the backend checks for the item's presence and adds it to the list if it is not already there.
-*   **-Steel Sword** — the backend finds this element in the array and removes it.
-
-### Smooth Scale Interpolation (Change Animation)
-When a numerical variable is updated, the scale value does not jump instantly. A special animation method initializes a smooth animation object lasting 500 milliseconds using an OutCubic mathematical decay curve. During the animation process, the numerical indicator smoothly recalculates values in parallel with the movement of the filling bar, creating an appealing effect.
-
----
-
-## 4. Game Presets (Blueprints) and Prompt Injections
-
-For rapid deployment of game scenarios without manual configuration, 11 detailed presets are built into the editor for various genres (Dating Sim, RPG, Horror, Survival, etc.). Each preset is equipped with a strict system template (`prompt_template`) that forces the AI to follow the current numbers.
-
-*Example of prompt injection:*
-```xml
-<affection_barrier>
-Affection Level: {value}/100. 
-If value is BELOW 30: You are polite but emotionally guarded, cold, and formal.
-If value is ABOVE 70: You are deeply in love, caring, and show maximal warmth.
-</affection_barrier>
-```
-
-When the backend assembles the system prompt, it takes the current value of the variable (for example, 25) and substitutes it in place of `{value}`. The AI model sees the instruction: *“Affection Level: 25/100. BELOW 30: You are polite...”* and, based on this, deterministically chooses a cold and detached tone of communication. If Affection rises to 80, the prompt template will automatically change, instructing the model to display maximum warmth and care.
-
----
-
-## 5. Variable Update Lifecycle
-
-```
- [Step 1 — Prompt Assembly]
- The backend reads the current state of all variables from the chat,
- substitutes values into the prompt template, and sends it to the LLM.
-                          ↓
- [Step 2 — AI Response Generation]
- The model generates a response, making a mathematical inference at the end of the message
- in the form of a special XML tag:
- *She smiles.* "Thank you for the gift!" <state_update>{"affection": 5}</state_update>
-                          ↓
- [Step 3 — Interception and Cleaning]
- The backend parser finds the <state_update> tag, cuts it out from the message text,
- and cleans the JSON from model typos.
-                          ↓
- [Step 4 — Recording and Saving]
- The program then calculates the new value, applies boundaries (min/max),
- writes the data to the chat configuration, and saves the data to disk.
-                          ↓
- [Step 5 — Animation Trigger]
- And finally, the smooth HUD rendering method is called.
- The scale on the HUD panel smoothly transitions to the new value.
-```
-
-Thanks to this architecture, Soul of Waifu’s game logic remains flexible and resilient to typos in language models, allowing character creators to build truly interactive dating sims, RPGs, or horror mechanics right within the chat window.
-
----
-
-## What next?
-
-| Section | Description |
-|---|---|
-| [System Prompt](#!/course-system-prompt) | Configuring the global instruction template and the structure of the assembled request. |
-| [Lorebooks](#!/course-lorebooks) | Mechanics of dynamically connecting lore and creating a living game world. |
-| [Soul Memory](#!/course-soul-memory) | How long-term Soul Memory and the character's personal diaries are structured. |
+If you cannot see a variable, check that the card was saved, that you opened the intended chat, and that the panel setting does not hide it. If you see the value but the model does not use it, check the template and its `{value}`, the prompt visibility setting, and conflicting instructions in the card. Start with one variable and add others after a successful test.

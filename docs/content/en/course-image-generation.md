@@ -1,81 +1,55 @@
 # Image Generation
 
-> Guide to configuring visualization: integration with local (Automatic1111, ComfyUI, FLUX) and cloud (NovelAI, DALL-E 3) image generators.
+Soul of Waifu can illustrate a message in chat. The language model helps turn the scene into a description; a separate image generator produces the picture. First verify the generator with a short test, then try it on a message. Working text chat alone does not confirm that image generation is ready.
 
-Soul of Waifu features an advanced illustration generation module. Your characters can not only communicate with you via voice and text, but also send you their images upon request, visually illustrating the events taking place in the roleplay. 
+## 1. Connect the image generator
 
-All generated images are automatically saved to the character's individual gallery on your disk.
+Open the character’s **Image Generation** settings. For Automatic1111 or ComfyUI, start the corresponding server separately. Check that you can reach its interface at the expected address.
 
----
+| Field | What to use |
+| --- | --- |
+| **Provider and API URL** | Choose the server you are running. For a server on the same computer, common addresses are `http://127.0.0.1:7860` for Automatic1111 and `http://127.0.0.1:8188` for ComfyUI. Use the actual host and port if yours differ. |
+| **Model / Checkpoint** | The model that draws the picture. For Automatic1111, verify the checkpoint selected in its WebUI. |
+| **API workflow (ComfyUI)** | Choose a file or paste the JSON from **File → Export Workflow (API)**. A regular UI-format save is not suitable. Verify that the workflow itself runs in ComfyUI. |
+| **API key** | Enter it if your server requires one. Your dialogue key only belongs here if the relevant service also uses it for image generation. |
 
-## Supported Generation Providers
+<figure class="doc-shot"><a href="assets/image_generating_menu.png" aria-label="Open full-size screenshot — Image-generation configuration"><img src="assets/image_generating_menu.png" loading="lazy" decoding="async" alt="Image-generation configuration"></a><figcaption>Image-generation configuration</figcaption></figure>
 
-The system supports five popular generation engines for every taste—ranging from completely local setups to commercial-grade cloud neural networks:
+In this screenshot, start with the provider and address. The size controls below change the output but cannot repair a connection error. Check the address and, for ComfyUI, the workflow format first.
 
-| Provider | Type | Style | Required for Startup |
-|---|---|---|---|
-| **Automatic1111** | Local | Universal | An Automatic1111 WebUI instance running on your PC with the API endpoint flag enabled. |
-| **ComfyUI** | Local | Universal | A running ComfyUI instance configured for compatibility with the Automatic1111 API. |
-| **FLUX** | Cloud | Photorealism | An ultra-detailed model. Requires a FAL API Token. |
-| **NovelAI** | Cloud | Anime Art | The world's leading anime graphics generator. Requires a paid API key. |
-| **DALL-E 3** | Cloud | Universal | An OpenAI generator. Requires a standard OpenAI API key. |
+## 2. Test a simple image and tune the recipe
 
----
+Under **Test generation**, enter one description: “A mechanic holding a flashlight beside a closed cargo lift, cold emergency lighting.” Select **Test** and wait for an image. This checks the image server independently of how the language model interprets a long scene.
 
-## How Generation Works: Prompt Formula
+<figure class="doc-shot"><a href="assets/image_generating_menu_testing_and_gallery.png" aria-label="Open full-size screenshot — Testing and the image gallery"><img src="assets/image_generating_menu_testing_and_gallery.png" loading="lazy" decoding="async" alt="Testing and the image gallery"></a><figcaption>Testing and the image gallery</figcaption></figure>
 
-When you ask the character to send an image, the program automatically compiles the final request (prompt) from three components:
+The test result is next to the prompt, with the character’s image gallery below. A visible result means you can try a message in chat. If an error appears instead, fix the connection or generator configuration before trying from the story.
 
-```
-    [Quality Prefix (Prefix)] + [Core Prompt (Core Prompt)] 
-                                ↓
-                     [Final Prompt sent to AI]
-                                ↓
-                       [Negative Prompt applied (Negative)]
-```
+| Setting | How to use it |
+| --- | --- |
+| **Width and Height** | Set the shape and size of the image. Larger images need more resources. The interface rounds dimensions to multiples of 64 pixels. Start with a moderate size. |
+| **Steps** | Number of generation iterations. More steps usually take longer. Compare on the same scene instead of raising steps when the description is the issue. |
+| **Sampler and CFG** | Sampler controls the generation method. CFG controls how strongly the generator follows the description where supported. Start with settings known to work for the chosen model or workflow. |
+| **Prefix and Negative prompt** | The prefix adds a recurring instruction, such as a consistent visual style. The negative prompt describes details to avoid where the workflow supports it. |
+| **LLM image-prompt instruction** | Guides the model that turns dialogue into an image description. Ask for the subject, setting, and visible action. If you get the wrong moment, inspect this instruction and the selected message. |
 
-*   **Quality Prefix (Prefix Prompt):** Configured in the global settings. This is a set of default tags to improve the image (for example: *"masterpiece, best quality, highly detailed, vivid colors"*). It is automatically added to the beginning of any prompt.
-*   **Core Request (Core Prompt):** Formed by the language model based on what is currently happening in the chat (for example, a description of the character's pose, their clothing, or the location).
-*   **Negative Prompt (Negative Prompt):** A list of things that should not be in the image (for example: *"ugly, deformed, bad anatomy, blurry"*). Used for local models and NovelAI.
+## 3. Generate an image from a message
 
----
+In [Chat](#/chat-and-voice), choose a reply with one visible moment. For example, Mara aims her flashlight into the gap beside the cargo lift. Open that message’s menu and choose **Generate image**. Use this manual action first so you can compare the picture with the exact message.
 
-## Step-by-Step: Setting Up a Local Generator (Automatic1111 / ComfyUI)
+<figure class="doc-shot"><a href="assets/chat_page_generating_image.jpg" aria-label="Open full-size screenshot — An image request in progress"><img src="assets/chat_page_generating_image.jpg" loading="lazy" decoding="async" alt="An image request in progress"></a><figcaption>An image request in progress</figcaption></figure>
 
-If you want to generate images completely free on your own graphics card:
+The screenshot shows a request still in progress. Wait for the image or an error before requesting another one. A local language model and local image generator may use GPU memory at the same time.
 
-1.  Install and launch the local web interface for **Automatic1111** (Stable Diffusion) or **ComfyUI**.
-2.  When launching, make sure to specify the `--api` flag so that Soul of Waifu can communicate with the generator's server.
-3.  In the Soul of Waifu settings, go to the **Image Generation** tab.
-4.  Specify the address of your local server (by default for Automatic1111 this is `http://127.0.0.1:7860`).
-5.  Select the desired resolution of the images (for example, 512x768 or 1024x1024 for FLUX models) and configure the number of generation steps.
+<figure class="doc-shot"><a href="assets/chat_page_image_ready.jpg" aria-label="Open full-size screenshot — A generated illustration in the conversation"><img src="assets/chat_page_image_ready.jpg" loading="lazy" decoding="async" alt="A generated illustration in the conversation"></a><figcaption>A generated illustration in the conversation</figcaption></figure>
 
-::: tip
-**Optimization for Graphics Cards:**
-If you have low video memory (VRAM), launching the text model and the image generator (Stable Diffusion / FLUX) simultaneously may cause the program to crash. In this case, it is recommended to use cloud providers (DALL-E 3 or NovelAI) or offload more layers of the text model to the processor (CPU).
-:::
+The finished illustration appears inside the conversation. Compare it with the original reply: is it the right place, subject, and action? If the image combines several moments, choose a message describing just one. In settings, inspect the **positive prompt sent to the backend** and the **last LLM request used to compose a prompt** to see where a detail was lost.
 
----
+## 4. Automatic generation and troubleshooting
 
-## Where are the Images Saved?
+**Generate an image after character replies** starts image generation after each new reply and makes an additional language-model request. Enable it after a successful manual test. Cloud usage can count toward provider limits and charges; local generation can use additional GPU memory. The gallery lets you revisit results. Deleting an item there removes its file from disk.
 
-All images created during communication are automatically placed in your chat's personal folder:
-`app/data/.soul/Character_Name/chats/Chat_ID/images/`
-
-You can open the chat gallery at any time to review all received artwork, or look at the folder on your disk using standard Windows Explorer.
-
----
-
-## Conclusion
-
-The integration of image generators in Soul of Waifu completely blurs the boundary between textual storytelling and an interactive visual novel. The ability to fine-tune styles, support local diffusion models, and integrate top cloud generators allow your companion to visually demonstrate themselves and the surrounding world, adjusting the visuals to every scene of your adventure.
-
----
-
-## What next?
-
-| Section | Description |
-|---|---|
-| [Discord Integration](#!/course-discord) | How to connect a bot and generate images directly on your Discord server. |
-| [Local Web Interface](#!/web-interface) | How to view generated images from a smartphone on your local network. |
-| [Avatars](#!/avatars) | Setting up Live2D and VRM models that replace static image generation in real time. |
+- **The test fails:** check the server, port, model, and API workflow.
+- **The test works but chat generation fails:** check the dialogue model, then try a short message with a single scene.
+- **GPU memory runs out:** lower the resolution or turn off automatic generation. Retest one image manually.
+- **The image misses the scene:** compare the sent prompt with the reply. Clarify the location, action, and one detail that must be visible.

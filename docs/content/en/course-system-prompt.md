@@ -1,119 +1,69 @@
-# System Prompt and Request Structure
+# System Prompts — set rules for the narrator
 
-> How the final request to the AI is structured, why prompt presets are needed, how automatic context compression works, and how to manage the plot "on the fly" using Author's Notes.
+A system prompt gives the model standing instructions about who narrates, how much to describe, and who controls each role. You can reuse a preset across characters. Start with one rule whose effect you can recognize in a reply.
 
-The **System Prompt** is a set of global laws, rules, and instructions that the AI model receives at the input before the start of any dialogue. This is the foundation of the model's behavior. If the character card describes *who* is in front of us, then the system prompt defines the rules of *how* the AI should describe it.
+Continue the scene with Mara and Ivo. Mara is the station mechanic; Ivo is the inspector played by the user. We want Mara to respond to Ivo’s suggestion about opening a damaged lift while leaving the player free to decide what Ivo does next.
 
-Every time you send a message to a character, Soul of Waifu takes all your settings, chat history, and current phrase, packs them into a single block of text (compiled prompt), and sends it to the model.
+## 1. Put each instruction in the right place
 
----
+| What you want to specify | Where it belongs |
+| --- | --- |
+| Mara is cautious and speaks in short sentences | The [character card](#/character-creation). This describes her across scenes. |
+| The player is Ivo, a visiting inspector | The [user persona](#/course-persona). |
+| Entering Dock 7 requires an escort | A [lorebook](#/course-lorebooks). This is a reusable setting fact. |
+| Describe Mara’s actions and leave Ivo’s decisions to the player | The system prompt. This is a narration rule. |
+| The lift stays broken in this scene until someone finds the diagram | [Author’s Notes](#/chat-and-voice). Change the note when the scene moves on. |
 
-## Compiled Prompt Hierarchy
+Keeping these roles distinct makes rules easier to reuse. If the same subject appears in several places, check that the instructions agree.
 
-A complete request to the AI is assembled like a multi-layered cake. Understanding this hierarchy will help you comprehend which data the model sees best:
+## 2. Create and save a preset
 
-| Position in Request | Element | Description | Strength of Influence |
-|---|---|---|---|
-| **At the very beginning** | **System Prompt** | Global generation rules, text style, and OOC (Out of Character) boundaries. | **High** (sets the model's base laws) |
-| **In the beginning** | **User Persona** | XML description of who you are in the chat. | **Medium** |
-| **In the middle** | **Character Card** | Description of the appearance, personality, and backstory of the AI companion. | **Medium** (can fade over a long chat) |
-| **In the middle** | **Lorebooks** | World and lore entries temporarily loaded by keywords. | **Medium** |
-| **Near the end** | **Author's Notes** | Temporary dynamic instructions injected deep into the chat history. | **Very High** (due to recency bias) |
-| **At the very end** | **Chat History** | Compressed summary of old events (summarization) + your and their recent messages. | **Very High** (the AI mimics the latest responses) |
-| **Last line** | **Your Message** | The new message that the AI must respond to right now. | **Absolute** |
+1. Open **Workshop → System Prompts**.
+2. Choose **New** to start a preset. If you have a useful existing preset, choose **Duplicate** and edit the copy. Give it a name you will recognize later, such as **Roleplay — player controls their actions**.
+3. Enter the example below under **System prompt instructions**. Keep the standard context order for the first test.
+4. Choose **Save preset**. Save future edits before testing the preset again in chat.
 
-::: tip
-**Recency Bias:**
-As it turns out, language models react most strongly to information located at the very beginning of the system instructions and at the very end of the chat. What is in the middle may be partially ignored by the AI if the context is filled.
-:::
+> Narrate as {{char}}. Describe one action by the character and give their spoken response. Leave {{user}}’s actions, thoughts, and decisions to the player. When the scene reaches a choice, give the player space to respond.
 
----
+`{{char}}` inserts the character name, and `{{user}}` inserts the active persona’s name. The editor offers buttons for supported macros. Check which persona is active before testing. The token counter helps you keep an eye on instruction length. Add rules when you can identify the part of the reply they should change.
 
-## Pre-installed Prompt Presets
+<figure class="doc-shot"><a href="assets/system_prompt_editor.png" aria-label="Open full-size screenshot — System prompt editor"><img src="assets/system_prompt_editor.png" loading="lazy" decoding="async" alt="System prompt editor"></a><figcaption>System prompt editor</figcaption></figure>
 
-Several system prompt presets are built into Soul of Waifu, which you can choose in the settings or directly in the chat:
+## 3. Apply the preset to the right scope
 
-::: cards
-#### <i class="fas fa-comments"></i> 1. Standard Chat (Standart RP)
-This preset forces the AI to work as a co-author of an interactive book. It makes the model write in a beautiful literary style, use Markdown syntax to highlight the character's actions with asterisks (`*...*`), and completely forbids the model from speaking on behalf of the player.
----
-#### <i class="fas fa-dice-d20"></i> 2. Adventure Mode (Adventure RP)
-A preset that shifts the model into the mode of a classic text-based quest or a tabletop game (D&D). The AI takes on the role of a neutral Game Master. However, given the presence of a dedicated mode for RPG adventures, Soul Stage, the need to use this preset in a single chat is practically non-existent.
----
-#### <i class="fas fa-phone"></i> 3. Call Mode (Soul of Waifu System)
-When switching to voice communication mode, it is recommended to set this specific preset, as it prepares the model for a direct voice conversation without the need to describe actions in a literary format.
-:::
+- **One conversation.** Open the chat menu, choose **Switch system prompt**, and select the saved preset. Check the confirmation. This is useful for comparing two presets in the same kind of scene.
+- **One character card.** In [Character Editor](#/character-creation), choose the preset under **Bindings & Media → System Prompt** and save the card. Open a test chat and check the active selection.
+- **New and imported characters.** Use **Set as default** in the preset editor if you want to use that preset as their starting point. Use the same control to clear the default. Check the selection in any conversation already in progress.
 
----
+## 4. Test one rule in the same scene twice
 
-## Secrets of Composing a System Prompt
+Open a fresh chat with Mara and write as Ivo: “I show you my pass. Can we open the lift now?” Keep one baseline response. Then apply the new preset and use the same request in a second fresh conversation.
 
-If you decide to write your own system prompt in the **System Prompt Editor**, follow three rules of modern prompt engineering:
+Look for three things: **Mara replies as herself**, **she leaves Ivo’s decision to the player**, and **the player has something to respond to**. If the model still invents an action for Ivo, remove vague instructions such as “keep the story moving at any cost” and retry. Compare several replies because generation varies from one attempt to another.
 
-### 1. Use XML Tags for Boundaries
-Modern reasoning models (such as **DeepSeek R1**) think in structures. Separating instructions with tags ensures that the AI does not get confused by the rules.
+| What you want | An instruction you can test |
+| --- | --- |
+| Shorter replies | “Describe one observable action, then give one short spoken line.” |
+| Room for disagreement | “If {{char}} has a reason to disagree, let them explain it and give the player a chance to respond.” |
+| Player control of their actions | “Do not continue {{user}}’s actions beyond their latest message. Stop at the point where they need to decide.” |
 
-*Example of good instruction formatting:*
-```xml
-<system_instructions>
-Write in a vivid, descriptive literary style. 
-Avoid repetitive words and phrases.
-</system_instructions>
+## 5. Decide when to change context order
 
-<boundaries>
-Never speak or perform actions on behalf of {{user}}.
-Stay in character as {{char}} at all times.
-</boundaries>
-```
+The **Context assembly order** list controls the sequence of available blocks. Start with the default. Before reordering anything, check that the right card and persona are selected, the lorebook entry activates, and an Author’s Note is not giving a conflicting direction.
 
-### 2. Avoid Negations ("Don't do this")
-Language models are worse at processing the particle "NOT". An instruction like *"Don't write short messages"* might do the opposite, as the model will latch onto the word combination "write short".
-*   **Bad:** *"Do not use modern slang when generating responses."*
-*   **Great:** *"Write exclusively in the style of medieval fantasy, using archaic words and literary phrasing."*
+| Block | What it contributes |
+| --- | --- |
+| **System prompt** | Standing narration rules and reply format. |
+| **Character info / Persona info** | Who replies and who they are talking to. |
+| **Lorebook** | Activated facts and rules of the setting. |
+| **Story summary** | Condensed past events, when available. |
+| **Author’s Notes** | Guidance for the current conversation or scene. |
 
-### 3. The Golden Rule of a Clean Chat History
-Language models learn from patterns. If the AI gives you a bad, silly, or out-of-character response and you continue the conversation, **you have broken the chat**. This bad response has become part of the chat history, and the model will start using it as a style baseline.
+To compare different orderings, duplicate the preset, move one block, and repeat the same test. **Reset** returns the block order to its standard setting. Choose your saved preset to recover its prior instruction text. Changing order alone cannot guarantee that a model follows an instruction.
 
-::: danger
-**Never tolerate bad AI responses!**
-If you did not like the character's response: do a swipe (regenerate), edit their message manually, delete the reply, or temporarily change the Author's Notes. The chat must always consist only of high-quality and logical responses.
-:::
+## If a rule is ignored
 
----
-
-## Author's Notes
-
-**Author's Notes** are a tool for operational plot management. This is a short text instruction that you can write or change directly during communication by clicking on the notepad icon in the chat.
-
-*   *Example of use:* A roleplay is underway. You want the AI to reflect the fact that a severe thunderstorm has started and the character is extremely tired. You simply write in the Author's Notes: `[Genre: dark fantasy; Scene: heavy thunderstorm outside; {{char}} is physically exhausted and speaks weakly.]`
-*   As soon as the AI generates a response, it will take these rules into account. As soon as the storm is over, you simply delete this line from the notes.
-
----
-
-## Auto-Summarization (History Compression)
-
-Even when using models with huge context windows, sooner or later a memory limit will be reached. When the length of the conversation exceeds a certain threshold, the AI begins to consume too much of the PC's RAM and VRAM, and the token generation speed drops.
-
-To solve this issue, a **v2.4.0 Auto-Summarization (history compression)** module is built into Soul of Waifu.
-
-### How Does It Work?
-When the dialogue approaches context fullness, the program in the background takes the oldest part of the conversation (for example, the first 30 messages) and condenses them into a short text summary.
-
-*Compression example:* Instead of dozens of messages, the model receives a concise summary: `“Earlier {{user}} and {{char}} met in the border forest, fought off wild beasts, and decided to head to Camelot together.”`
-
-This summary is automatically placed in the model's system prompt. The AI remembers the entire thread and key events of your adventure, but the context window is freed up for new messages.
-
-::: tip
-**How to Enable Summarization:**
-Go to the **Settings → SoW Modules** tab and check the **Auto-Summarization** box. You can configure the summarization interval (how many messages to compress the history after), which will allow you to communicate in a single chat for literally months without losing the thread of the plot.
-:::
-
----
-
-## What's Next?
-
-| Section | Description |
-|---|---|
-| [Lorebooks](#!/course-lorebooks) | Mechanics of dynamic lore connection and creating an active game world. |
-| [Soul Memory](#!/course-soul-memory) | How the Soul Memory long-term memory is structured and the character's personal diaries. |
-| [LLM Setup](#!/llm-setup) | Practical guide to configuring Llama.cpp sliders, CPU threads, and GPU layers. |
+1. Confirm that the preset was saved and selected in this chat.
+2. Remove conflicting instructions from the card, preset, and Author’s Notes. For example, “continue both characters’ actions” conflicts with “leave actions to the player.”
+3. Retest in a fresh conversation so prior messages do not provide examples of the opposite behavior.
+4. If a short, clear rule still works inconsistently, compare another model using the same preset and opening. Continue with the [reply workshop](#/better-replies) for a complete comparison.

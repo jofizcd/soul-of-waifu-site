@@ -1,109 +1,60 @@
-# Lorebooks and Knowledge Base
+# Lorebooks — teach the character about your world
 
-> Guide to the advanced lorebook system: multi-binding, semantic triggers, scene tension, event chains, and active injection modes.
+A lorebook stores facts useful across scenes: where the hangar is, who issues passes, or which places are closed to visitors. When an entry activates, the model receives it as extra context for the reply. That helps it follow the setting. Test the result in chat, because activation does not guarantee that the model will state the fact exactly as written.
 
-In Soul of Waifu, lorebooks play a crucial role in context management. Instead of overloading the system prompt with all the world information, the system scans the context of your dialogue and dynamically injects only those entries that are relevant right now.
+Continue the scene with Mara and Ivo. Mara is the [character](#/character-creation); Ivo is the [user persona](#/course-persona). The lorebook adds a rule that matters to both: visitors can enter Dock 7 only with a station crew escort.
 
-In recent versions of the program, lorebooks have evolved from a simple encyclopedia into a powerful interactive tool capable of dynamically managing the plot, triggering random events, and controlling character behavior.
+## 1. Create your first entry
 
----
+1. Open **Workshop → Lorebooks** and create a book called **Orbital Station**.
+2. Add an entry named **Dock 7**. Make sure it is active.
+3. Set **Activation type** to **Keywords**. Enter `Dock 7, Seventh Dock` in the include keys. Leave exclusions and secondary keys empty for your first test.
+4. Write this entry content: “Dock 7 is closed to unescorted visitors. Only station crew can escort visitors into the dock.” Leave the injection mode on **Passive** so the entry describes a standing fact. Save the lorebook.
 
-## 1. Architectural Foundations: Multi-Binding and Runtime State
+The entry title helps you find it in the editor. Configure the keywords separately. Write each fact so it makes sense on its own. “You need a pass to enter” leaves the model guessing where and who the rule applies to.
 
-Unlike standard AI systems, Soul of Waifu offers a deep integration of multiple knowledge bases simultaneously:
+<figure class="doc-shot"><a href="assets/lorebooks_editor.png" aria-label="Open full-size screenshot — Lorebook entry and its activation terms"><img src="assets/lorebooks_editor.png" loading="lazy" decoding="async" alt="Lorebook entry and its activation terms"></a><figcaption>Lorebook entry and its activation terms</figcaption></figure>
 
-::: cards
-#### <i class="fas fa-link"></i> Multi-Binding
-Multiple lorebooks can be bound to a single character at the same time. For example, you can connect a general fantasy world knowledge book, a specific kingdom's lorebook, and their family's private journal to your companion. Older cards are automatically migrated to this format.
----
-#### <i class="fas fa-gauge-high"></i> Scene Tension
-A dynamic "scene tension" metric is calculated in RAM for each lorebook. Each new exchange of lines in the chat adds +5 units to the tension scale, allowing you to deploy random events depending on the duration of the conversation.
----
-#### <i class="fas fa-history"></i> Activity Metrics and Stickiness
-The system tracks the runtime state of each entry: the dialogue step on which it triggered, and a "stickiness" (sticky) timer that forces the entry to remain active for a specified number of turns, even if the keywords are no longer mentioned.
-:::
+## 2. Attach the book and test it in chat
 
----
+Open Mara in [Character Editor](#/character-creation), go to **Bindings & Media → Lorebooks**, select **Orbital Station**, and save the card. Start a fresh conversation so prior turns about the dock cannot influence the test.
 
-## 2. Multi-step Entry Activation Algorithm
+1. Ask, “Can I enter Dock 7 alone?” A useful answer explains the escort requirement, even if Mara uses her own words.
+2. To check for false positives, open **another fresh chat** and ask about the dining hall without mentioning the dock. In the first chat, the keyword could still be present in recent messages.
+3. If the rule never appears, temporarily choose **Always in memory** and repeat the test. If the reply now reflects the rule, inspect the keywords and scan depth. Restore the original activation type afterward.
 
-When you send a message to a character, Soul of Waifu initiates a check of all bound lorebooks. Each entry passes through a rigid filtering system.
+## 3. Tune the keyword search
 
-### Step A: Preliminary Filtering (Base Restrictions)
-*   **Activity Flag (Enabled):** If the entry is disabled by you manually in the interface, it is ignored.
-*   **Probability:** Allows you to set a percentage chance for the entry to trigger (from 1% to 100%). If the random number check fails, the entry is skipped.
-*   **Start Delay (Delay):** Specifies the minimum number of messages in the chat after which the entry can activate. Useful for gradual plot development during a long game.
-*   **Cooldown:** The minimum interval (in messages) between repeated activations. Protects the chat from spamming the exact same event.
+| Setting | How to use it |
+| --- | --- |
+| **Depth / Individual depth** | Controls how many recent messages are scanned. The book depth is the default, with an optional override per entry. An empty override leaves the book setting in effect. Deeper scans can keep finding keywords from an earlier scene. |
+| **Include and exclusion keys** | Include keys can activate the entry. An exclusion match can stop it from activating. Start with specific names. The broad term “dock” may bring in Dock 7 rules when discussing an unrelated dock. |
+| **Secondary keys and Condition** | Use these when the primary match should not be enough. For example, use “Dock 7” as the primary key and “pass” as a secondary key. With secondary checking enabled, **At least one** needs one match, **All** needs every match, **None** needs no matches, and **Not all** needs at least one key to be absent. |
+| **Whole words only / Match case** | Whole-word matching keeps short keys from matching inside unrelated words. Consider plurals and other word forms when enabling it. Match case is useful when capitalization changes what a term means. |
+| **Regular expressions** | For more complex variants, enter one pattern per line. Start with plain keywords and only switch when you need patterns. Test a line that should match and a similar line that should not. |
+| **Recursion and Passes** | Allows a matched entry to trigger other entries through their keys. For example, the Dock 7 entry mentions the Red Crew, and another entry explains who they are. Verify the direct match first, then test the connection and the number of passes. |
 
-### Step B: Determining the Trigger Type
-If the base filters are passed, the system checks the triggering conditions depending on the selected trigger type:
+## 4. Choose how facts and events are introduced
 
-*   **Always On:** Unconditional activation. The entry is loaded with every request to the AI.
-*   **Message Range (Range):** Activated only within a specified interval of dialogue steps (e.g., from message 10 to 30). Perfect for rigidly modeling story phases.
-*   **Random Event by Tension (Random):** The entry triggers only when the lorebook's internal "scene tension" metric reaches a value of 100 or higher. After activation, the counter resets to zero.
-*   **Dependent Chains (Chain):** Allows you to create sequential quests. The entry is activated only if the parent entry has already triggered previously, and at least a specified number of messages (chain delay) have passed since then.
-*   **Stickiness (Sticky):** Keeps the entry active for a specified number of turns after it triggers, ensuring the smoothness of the AI's memory of the recent event.
+- **Keywords** work for a specific place, person, or object. The entry becomes relevant when a configured match appears in recent dialogue.
+- **Always in memory** works for a few short facts that apply everywhere, such as a station-wide quarantine. Each always-active entry uses some of the available context.
+- **Random** works for an optional event such as a brief comms outage. Use its chance control. If the story must reach a specific event, choose a more predictable condition.
+- **Chain** links an entry to a parent. For example, after a power outage, have the emergency crew respond a few turns later. Select the parent, set the delay, and decide whether the chain should repeat.
+- **Turn window** restricts an entry to a part of the conversation, such as the opening. Set the first and last turn. A maximum of 0 leaves the window open-ended in the editor.
 
----
+**Passive** injection supplies a fact about the world. **Active** injection gives the model an event to act on in the current turn. “The dock is closed” is a fact. “An emergency alarm sounds now” is an event. Use Active when you want that kind of change in the scene.
 
-### Step C: Text Scanning and Semantic Matching
+**Sticky** keeps an entry active for additional turns after it fires. **Cooldown** pauses it before it can fire again. **Delay** sets how early in the conversation it can activate. **Chance** controls probability where applicable. **Priority** helps retain the important entry when more matches are available than the context budget can hold. Leave extra restrictions alone for the first test, then introduce one at a time.
 
-If the entry is bound to the chat context, the program scans your message history. In Soul of Waifu, two types of scanning are available:
+## 5. Import, share, and troubleshoot
 
-#### Classical Keyword Scanning (Keyword)
-The system extracts the latest messages to a specified depth (default is 3 messages), converts the text to lowercase, and checks for the presence of keywords (keys) with the mandatory absence of excluding words (exclude keys).
+The editor imports and exports lorebooks as **JSON**. After importing, check the text, activation type, and keys. If an imported character card contains a lorebook, the app may offer to add it to your library. Review its name and check the character’s binding. Use a [.sowpack backup](#/backups) to move the wider library and conversations.
 
-#### Semantic Situation Matching (Semantic Trigger)
-Instead of searching for exact letter matches, the program utilizes artificial intelligence:
-1.  The local embedding model `all-MiniLM-L6-v2` translates the text of the latest messages and your "semantic trigger" field into mathematical vectors.
-2.  The cosine similarity between the vectors is calculated.
-3.  If the similarity coefficient exceeds **0.72**, the trigger fires.
+| Symptom | What to check first |
+| --- | --- |
+| Entry never seems to activate | The book is selected on the card, the entry is active, the message contains the intended key, and no extra condition blocks it. |
+| Entry appears in unrelated scenes | Look for a broad key, deep scanning, recursion, or a sticky entry. Retest with one message in a fresh chat. |
+| The model knows the fact but breaks the rule | Check for a conflict in the current scene, card, or another book. Write the rule as one clear sentence and run the test again. |
+| The event repeats too often | Check chain repetition, chance, and the pause between activations. |
 
-::: tip
-**What does this give the user?**
-This is a revolutionary feature. The character will recall the necessary lore not by an exact word, but by the general meaning of the situation. If a trigger for the situation *"the character is severely injured"* is configured in the lorebook, the entry will activate even if you write *"he is bleeding out on the ground"* or *"he was struck by a sword, he is barely breathing"* in the chat.
-:::
-
----
-
-## 3. Data Injection Behaviors
-
-Once an entry is recognized as active, the program replaces the `{{char}}` and `{{user}}` macros with the actual names of the character and the player, and then routes the text along one of two paths:
-
-### 1. Passive Injection (default)
-The text is sent to the background knowledge category. When compiling the system prompt, these entries are merged into a single clean XML block:
-
-```xml
-<world_lore_and_knowledge>
-- Text of the activated entry about the location
-- Text of the activated entry about the history of the world
-</world_lore_and_knowledge>
-```
-
-This block is embedded in the model's system context in accordance with the priority set in the system prompt editor. The model perceives this data as its background "world knowledge" and uses it as needed.
-
-### 2. Active Injection — Rigid Directive
-The text is sent to the scenario category. Instead of passive presence in the background, this data is injected directly into the user's incoming request (at the very end of your message) as a rigid system command:
-
-```xml
-<system_directive_narration>
-The following event occurs immediately right now:
-EVENT: Text of the activated random event entry (e.g., an earthquake has started)
-(You must react to this event in your response)
-</system_directive_narration>
-```
-
-::: danger
-**The Power of Active Injection:**
-Active injection **forces** the model to react to the event in the very next response. This is the ideal tool for modeling unexpected incidents, sudden weather changes, abrupt monster attacks, or unexpected actions of NPCs.
-:::
-
----
-
-## What's Next?
-
-| Section | Description |
-|---|---|
-| [User Personas](#!/course-persona) | Configuring your profile: how to ensure the AI perceives you correctly. |
-| [System Prompt](#!/course-system-prompt) | Configuring the global template of instructions and the compiled request structure. |
-| [Smart Memory](#!/course-smart-memory) | How the Soul Memory long-term memory is structured and the character's personal diaries. |
+For a first lorebook, one book, one entry, and two test messages are enough. Add other entries when a fact emerges that you expect to reuse.
